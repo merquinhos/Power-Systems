@@ -1,0 +1,29 @@
+CEPEL - CENTRO DE PESQUISAS DE ENERGIA ELETRICA - PROGRAMA DE ANALISE DE REDES - V11.07.00                                 PAG.   1
+
+                                                                                 
+ RELATORIO DE BARRAS CA DO SISTEMA * AREA   1 *                                     
+
+ X---------------------X-----------X---------------X---------------X---------------X---------------X---------------X---------------X---X
+          BARRA            TENSAO        GERACAO     INJECAO EQUIV        CARGA          ELO CC          SHUNT           MOTOR
+  NUM.      NOME     TP  MOD   ANG      MW    Mvar\     MW    Mvar      MW    Mvar      MW    Mvar    Mvar   EQUIV      MW    Mvar
+                                            CE Mvar                                                 SHUNT L                         EST
+ X-----X------------X--X-----X-----X-------X-------X-------X-------X-------X-------X-------X-------X-------X-------X-------X-------X---X
+
+      1 Bar-1 Ger1    2 1.000  -0.0   230.4    35.6     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      2 Bar-2 Ger2    1 1.000  -8.4   100.0    24.6     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      3 Bar-3         0 0.989  -7.1     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      4 Bar-4         0 0.984 -12.9     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      5 Bar-5 Car1    0 0.965 -12.2     0.0     0.0     0.0     0.0    55.0    27.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      6 Bar-6 Car2    0 0.977 -14.3     0.0     0.0     0.0     0.0    37.0    18.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      7 Bar-7 Car3    0 0.959 -16.0     0.0     0.0     0.0     0.0    68.0    45.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      8 Bar-8 Car4    0 0.972 -14.0     0.0     0.0     0.0     0.0    90.0    35.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+      9 Bar-9 Car5    0 0.952 -18.2     0.0     0.0     0.0     0.0    75.0    28.0     0.0     0.0     0.0     0.0     0.0     0.0 LIG
+CEPEL - CENTRO DE PESQUISAS DE ENERGIA ELETRICA - PROGRAMA DE ANALISE DE REDES - V11.07.00                                 PAG.   2
+
+                                                                                 
+ RELATORIO DE SELECAO PARA RELATORIOS E MONITORACAO
+ X----X-------------X--------------------------X
+  AREA Relatorios            Monitoracao
+  NUM. DREL (%) B/C  DMTE (%) DMFL (%) DMGR (%)
+ X----X-------------X--------X--------X--------X
+     1 100.0b 100.0c      0.0      0.0      0.0
