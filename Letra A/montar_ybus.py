@@ -124,7 +124,7 @@ def gerar_tabela_latex(ybus: np.ndarray, barras: list[dict]) -> str:
 
 
 def main() -> None:
-    arquivo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("STB09_Base.pwf")
+    arquivo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "STB9_BASE.PWF"
     sbase, barras, ramos = ler_pwf_rede(arquivo)
     ybus, _ = montar_ybus(sbase, barras, ramos)
 
@@ -149,7 +149,7 @@ def main() -> None:
     simetrica = np.allclose(ybus, ybus.T)
     print(f"\nVerificacao de simetria (Ybus == Ybus^T): {'OK' if simetrica else 'NAO'}")
 
-    saida_tex = arquivo.with_name("ybus_latex.tex")
+    saida_tex = Path(__file__).with_name("ybus_latex.tex")
     saida_tex.write_text(gerar_tabela_latex(ybus, barras), encoding="utf-8")
     print(f"Tabelas LaTeX salvas em: {saida_tex.name}")
 

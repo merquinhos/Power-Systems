@@ -23,7 +23,7 @@ CENARIOS = {
         "arquivos": {
             25: BASE_DIR / "Letra D/cenarios/B7/B7_25.rel",
             50: BASE_DIR / "Letra D/cenarios/B7/B7_50.rel",
-            100: BASE_DIR / "RLIN_base.rel",
+            100: BASE_DIR / "Letra B/RLIN_base.rel",
             125: BASE_DIR / "Letra D/cenarios/B7/B7_125.rel",
             150: BASE_DIR / "Letra D/cenarios/B7/B7_150.rel",
         },
@@ -33,7 +33,7 @@ CENARIOS = {
         "arquivos": {
             25: BASE_DIR / "Letra D/cenarios/B8/B8_25.rel",
             50: BASE_DIR / "Letra D/cenarios/B8/B8_50.rel",
-            100: BASE_DIR / "RLIN_base.rel",
+            100: BASE_DIR / "Letra B/RLIN_base.rel",
             125: BASE_DIR / "Letra D/cenarios/B8/B8_125.rel",
             150: BASE_DIR / "Letra D/cenarios/B8/B8_150.rel",
         },
@@ -43,7 +43,7 @@ CENARIOS = {
         "arquivos": {
             25: BASE_DIR / "Letra D/cenarios/B9/B9_25.rel",
             50: BASE_DIR / "Letra D/cenarios/B9/B9_50.rel",
-            100: BASE_DIR / "RLIN_base.rel",
+            100: BASE_DIR / "Letra B/RLIN_base.rel",
             125: BASE_DIR / "Letra D/cenarios/B9/B9_125.rel",
             150: BASE_DIR / "Letra D/cenarios/B9/B9_150.rel",
         },
@@ -53,7 +53,7 @@ CENARIOS = {
         "arquivos": {
             25: BASE_DIR / "Letra D/cenarios/ALL/ALL_25.rel",
             50: BASE_DIR / "Letra D/cenarios/ALL/ALL_50.rel",
-            100: BASE_DIR / "RLIN_base.rel",
+            100: BASE_DIR / "Letra B/RLIN_base.rel",
             125: BASE_DIR / "Letra D/cenarios/ALL/ALL_125.rel",
             150: BASE_DIR / "Letra D/cenarios/ALL/ALL_150.rel",
         },
