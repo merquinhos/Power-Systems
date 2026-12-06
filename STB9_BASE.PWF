@@ -1,10 +1,10 @@
 (
 ( Gravacao de .PWF - CART
 ( Versao do Anarede: 11.07.00
-( Data e Hora da Gravacao: 05/12/2026 - 12:17:58                                                           
+( Data e Hora da Gravacao: 06/12/2026 - 18:23:23                                                           
 (
 TITU
-                                                                                
+SISTEMA TESTE BRASILEIRO 9 BARRAS (STB-9) - CASO BASE                           
 DBAR
 (Num)OETGb(   nome   )Gl( V)( A)( Pg)( Qg)( Qn)( Qm)(Bc  )( Pl)( Ql)( Sh)Are(Vf)M(1)(2)(3)(4)(5)(6)(7)(8)(9)(10
     1 L2 1Bar-1 Ger1   11000  0.230.435.63-122. 122.                       11000                                   
@@ -29,5 +29,23 @@ DLIN
     7         9 1     1.19 10.08  20.9                          200.220.  200.                                
     8         6 1      1.1   8.4  25.6                          200.220.  200.                                
     8         9 1      3.9   17.  35.8                          200.220.  200.                                
+99999
+DGER
+(No ) O (Pmn ) (Pmx ) ( Fp) (FpR) (FPn) (Fa) (Fr) (Ag) ( Xq) (Sno) (Est)
+    1       0.   250.    0.  100.                                 0   0.
+    2       0.   200.    0.  100.                                 0   0.
+99999
+DGLT
+(G (Vmn) (Vmx) (Vmne (Vmxe
+ 1   .95  1.05   .95  1.05
+99999
+DARE
+(Ar    (Xchg)     (      Identificacao da area       ) (Xmin) (Xmax)
+  1        0.                             Area 1                     
+99999
+DGBT
+(G ( kV)
+ 2  230.
+ 1  13.8
 99999
 FIM

@@ -1,0 +1,13 @@
+	Bloco 1 — Só Barra 7 varia (Barras 8 e 9 fixas em 100%):
+25%, 50%, 125% e 150% --> 4 casos novos (o 100% é o Caso Base)
+
+	Bloco 2 — Só Barra 8 varia (Barras 7 e 9 fixas em 100%):
+25%, 50%, 125% e 150% --> 4 casos novos (o 100% é o Caso Base)
+
+	Bloco 3 — Só Barra 9 varia (Barras 7 e 8 fixas em 100%):
+25%, 50%, 125% e 150% --> 4 casos novos (o 100% é o Caso Base)
+
+	Bloco 4 — As três barras (7, 8 e 9) variam juntas de uma vez:
+25%, 50%, 125% e 150% --> 4 casos novos (o 100% é o Caso Base)
+
+
