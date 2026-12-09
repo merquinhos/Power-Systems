@@ -17,8 +17,8 @@ Repositório da equipe (**UFCG / CEEI / DEE — Sistemas Elétricos 2026.2**) co
 | [`Letra B/`](./Letra%20B/) | **(b)** | ✅ **Concluído** | Relatórios oficiais `RBAR_base.rel`, `RLIN_base.rel` e tabelas `item_b_latex.tex`. |
 | [`Letra C/`](./Letra%20C/) | **(c)** | 🚧 **Em Andamento** | Já tem `Diagrama_melhorado_STB9.pdf` e dados de perdas/carregamento. Falta cálculo de $P_{\max}$ teórico e avaliação normativa no texto. |
 | [`Letra D/`](./Letra%20D/) | **(d)** | 🚧 **Em Andamento** | Já tem os 16 `.rel` em `cenarios/`, `gerar_graficos_letra_d.py`, 5 figuras em `figuras/` e `tabela_letra_d.tex`. Falta redação e (opcional/recomendado) `.pwf` individuais. |
-| [`Letra E/`](./Letra%20E/) | **(e)** | ⏳ **A Fazer** | Escolher e simular no ANAREDE a mitigação para o pior cenário (`ALL_150`). |
-| [`Letra F/`](./Letra%20F/) | **(f)** | ⏳ **A Fazer** | Plotar perfil **Antes × Depois** da Letra E e realizar análise de estabilidade de tensão. |
+| [`Letra E/`](./Letra%20E/) | **(e)** | ⏳ ✅ **Concluído**  | Escolher e simular no ANAREDE a mitigação para o pior cenário (`ALL_150`). |
+| [`Letra F/`](./Letra%20F/) | **(f)** | ⏳ ✅ **Concluído**  | Plotar perfil **Antes × Depois** da Letra E e realizar análise de estabilidade de tensão. |
 | [`Letra G/`](./Letra%20G/) | **(g)** | ⏳ **A Fazer** | Propor instalação de **BESS** no STB-9 e analisar impactos/benefícios na rede. |
 | [`Letra H/`](./Letra%20H/) | **(h)** | ⏳ **A Fazer** | Pesquisa detalhada sobre **dispositivos FACTS** e equipamentos instalados em subestação. |
 | *Artigo LaTeX (Overleaf)* | Final | ⏳ **A Fazer** | Redação completa no formato IEEE 2 colunas (incluindo Gauss-Seidel, Newton-Raphson, referências e Anexos). |
