@@ -1,33 +1,38 @@
-# Letra F — Comparativo Antes × Depois e Análise de Estabilidade de Tensão
+# Letra F — Perfil de Tensão Antes × Depois e Estabilidade de Tensão
 
-**Status:** ✅ **CONCLUÍDO**
+**Status:** ✅ **CONCLUÍDO** — todos os resultados foram obtidos no **ANAREDE** (Newton-Raphson + **QLIM**; curvas P-V pelo **Fluxo de Potência Continuado**).
 
-## 📁 Arquivos desta Pasta
+## 🔁 Patamares do item (d) com a estratégia (regra de operação por patamar)
+| Carga 7–9 | GD (MW) | Bancos 30/20/30 | V geradores | Vmín / Vmáx antes | Vmín / Vmáx depois |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 25% | 16,67 | desligados | 0,97 pu | 1,030 / **1,069** ❌ | 0,997 / 1,037 ✅ |
+| 50% | 33,33 | desligados | 1,00 pu | 1,015 / 1,037 ✅ | 1,018 / 1,045 ✅ |
+| 100% | 66,67 | desligados | 1,00 pu | 0,952 / 1,000 ✅ | 0,980 / 1,000 ✅ |
+| 125% | 83,33 | ligados | 1,00 pu | **0,893** / 1,000 ❌ | 1,006 / 1,035 ✅ |
+| 150% | 100 | ligados | 1,00 pu | **0,807** / 1,000 ❌ | 0,980 / 1,000 ✅ |
 
+## 📈 Curvas P-V (barra 9)
+| | Antes | Depois |
+| :--- | :---: | :---: |
+| Carga inicial → máxima (barras 7–9) | 233,0 → 314,8 MW | 349,5 → 435,1 MW |
+| λmáx (em relação ao caso base) | 1,351 | 1,867 |
+| Margem em relação a 150% | −9,9% (sem solução) | +24,5% |
+| Q do Ger1 no ponto crítico | 122,0 Mvar (limite) | 122,0 Mvar (limite) |
+
+## 📁 Arquivos
 | Arquivo | Descrição |
 | :--- | :--- |
-| `curvas_stb9.py` | Curvas P-V (continuação parametrizada por V9, passa pelo "nariz") e Q-V (compensador fictício na barra 9), com limite de 96 Mvar do Ger2. |
-| `letra_f.py` | Gera as três figuras e as tabelas. Usa `../Letra E/fluxo_stb9.py` e `../Letra E/resultados_letra_e.json` (rodar a Letra E antes). |
-| `figuras/fig_letra_f_perfil` | Perfil de tensão nas 9 barras, antes × depois, com a faixa 0,95–1,05 pu. |
-| `figuras/fig_letra_f_pv` | Curvas P-V da barra 9 (carga das barras 7–9 escalonada). |
-| `figuras/fig_letra_f_qv` | Curvas Q-V da barra 9 no cenário de 150%. |
-| `tabela_letra_f.tex` | Tensões antes/depois e indicadores de estabilidade. |
+| `casos_anarede/F1..F4_*.PWF` e `.rel` | Patamares 25, 50, 100 e 125% com a estratégia (o de 150% está na Letra E) |
+| `casos_anarede/PV_antes.*`, `PV_depois.*` | Fluxo de Potência Continuado: relatório (`.rel`) e pontos da curva (`.plt`) |
+| `tabela_letra_f.tex` | Tensões antes/depois a 150% e indicadores de estabilidade |
+| `tabela_letra_f_patamares.tex` | Vmín/Vmáx por patamar, operação e perdas |
+| `figuras/fig_letra_f_perfil`, `fig_letra_f_patamares`, `fig_letra_f_pv` | Figuras do artigo |
+| `resultados_letra_f.py` | Gera tabelas e figuras a partir dos `.rel` e `.plt` (não calcula fluxo) |
 
-## 🔎 Principais resultados
-| Indicador | Antes | Depois |
-| :--- | :---: | :---: |
-| λmax (cargas 7–9) | 1,456 | 1,964 |
-| Margem em relação a 150% | −2,9% (sem solução) | +30,9% |
-| λ em que o Ger1 atinge 250 MW | 1,08 | 1,51 |
-| Mínimo da curva Q-V (barra 9) | +10,8 Mvar (déficit) | −87,5 Mvar (reserva) |
-| V9 em 150% | 0,807 pu* | 0,992 pu |
+O texto do artigo está em `../Letra E/texto_letras_e_f.tex`.
 
-⚠️ A margem de 30,9% é de **estabilidade de tensão** (Ger1 sem limite, como no ANAREDE). Em potência ativa, o Ger1 chega a 250 MW em λ ≈ 1,51, logo crescer além de 150% exige geração adicional — isso está explicado no texto.
-
-\* solução do ANAREDE sem limite de reativos; com o limite não há ponto de operação.
-
-## ▶️ Como reproduzir
+## ▶️ Como regenerar
 ```powershell
 cd "Letra F"
-python letra_f.py
+python resultados_letra_f.py
 ```

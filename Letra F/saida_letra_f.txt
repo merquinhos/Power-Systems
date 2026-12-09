@@ -1,2 +1,0 @@
-antes {'lam_max': 1.456, 'V9_nariz': 0.723, 'lam_P250': 1.079, 'Qc_min': 10.846, 'V9_Qmin': 0.735, 'margem_150': -2.908, 'margem_100': 45.639}
-depois {'lam_max': 1.964, 'V9_nariz': 0.808, 'lam_P250': 1.514, 'Qc_min': -87.526, 'V9_Qmin': 0.75, 'margem_150': 30.935}

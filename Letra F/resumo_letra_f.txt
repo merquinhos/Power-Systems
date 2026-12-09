@@ -1,0 +1,8 @@
+ 25%  antes Vmin/Vmax=1.030/1.069  depois=0.997/1.037  Pg1 depois=34.7  perdas 1.1 -> 1.1
+ 50%  antes Vmin/Vmax=1.015/1.037  depois=1.018/1.045  Pg1 depois=76.2  perdas 1.5 -> 1.0
+100%  antes Vmin/Vmax=0.952/1.000  depois=0.980/1.000  Pg1 depois=160.6  perdas 5.4 -> 2.2
+125%  antes Vmin/Vmax=0.893/1.000  depois=1.006/1.035  Pg1 depois=203.3  perdas 9.7 -> 3.4
+150%  antes Vmin/Vmax=0.807/1.000  depois=0.980/1.000  Pg1 depois=246.5  perdas 17.4 -> 5.0
+P-V antes: carga 233.0 -> 314.8 MW, lambda_max=1.3513, V9 0.9520 -> 0.8626, QG1 final=122.0, PG1 final=319.1, PG1>250 a partir de 251.64 MW
+P-V depois: carga 349.5 -> 435.1 MW, lambda_max=1.8675, V9 0.9925 -> 0.8918, QG1 final=122.0, PG1 final=338.6, PG1>250 a partir de 356.49 MW
+margem antes (em relacao a 150%) = -9.9% ; margem depois = 24.5%

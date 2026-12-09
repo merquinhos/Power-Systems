@@ -3,8 +3,8 @@
 Le os dados de barra (DBAR) e de circuitos (DLIN) do arquivo .PWF do ANAREDE e
 resolve o fluxo de carga com as mesmas convencoes do programa (base 100 MVA,
 carregamento em % calculado como MVA/V sobre a capacidade normal Cn).
-Usado nas Letras E e F para dimensionar a mitigacao antes de rodar o caso final
-no ANAREDE. Validado contra RBAR_base.rel e ALL_150.rel (diferencas < 0,001 pu).
+Codigo programado (anexo do artigo). Serviu apenas para conferir os resultados do
+ANAREDE; todos os valores do artigo vem dos relatorios do ANAREDE. Validado contra RBAR_base.rel e ALL_150.rel (diferencas < 0,001 pu).
 
 Opcoes de fluxo():
   fc       fator de carga por barra, ex.: {7: 1.5, 8: 1.5, 9: 1.5}

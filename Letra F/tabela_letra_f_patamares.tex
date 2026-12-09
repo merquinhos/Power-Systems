@@ -1,0 +1,19 @@
+% Requer \usepackage{xcolor} e \usepackage{graphicx} no preambulo.
+\begin{table*}[!t]
+\centering
+\caption{Tensão mínima (barras PQ) e máxima em cada patamar de carga das barras 7, 8 e 9, antes e depois da estratégia, simulados no ANAREDE. Valores em vermelho violam a faixa de 0,95 a 1,05~pu.}
+\label{tab:patamares_f}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\hline
+Carga & Antes: $V_{\min}$ / $V_{\max}$ (pu) & Operação (GD; bancos; tensão dos geradores) & Depois: $V_{\min}$ / $V_{\max}$ (pu) & Perdas (MW) \\
+\hline
+25\% & \textcolor{red}{1{,}030 / 1{,}069} & 16{,}67 MW; desligados; 0{,}97 pu & 0{,}997 / 1{,}037 & 1{,}1 $\rightarrow$ 1{,}1 \\
+50\% & 1{,}015 / 1{,}037 & 33{,}33 MW; desligados; 1{,}00 pu & 1{,}018 / 1{,}045 & 1{,}5 $\rightarrow$ 1{,}0 \\
+100\% & 0{,}952 / 1{,}000 & 66{,}67 MW; desligados; 1{,}00 pu & 0{,}980 / 1{,}000 & 5{,}4 $\rightarrow$ 2{,}2 \\
+125\% & \textcolor{red}{0{,}893 / 1{,}000} & 83{,}33 MW; ligados; 1{,}00 pu & 1{,}006 / 1{,}035 & 9{,}7 $\rightarrow$ 3{,}4 \\
+150\% & \textcolor{red}{0{,}807 / 1{,}000} & 100 MW; ligados; 1{,}00 pu & 0{,}980 / 1{,}000 & 17{,}4 $\rightarrow$ 5{,}0 \\
+\hline
+\multicolumn{5}{l}{\footnotesize Antes: relatórios do item (d); em 150\%, solução sem limite de reativos (com o limite, não há solução).}\\
+\end{tabular}}
+\end{table*}

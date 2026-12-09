@@ -1,0 +1,7 @@
+Sem mitigação (sem limite de Q)^{*            Vmin=0.807 (B9)  Pg1=358.9  Qg1=178.7  Qg2=117.8  perdas=17.4  T1-3=133.6%  LT3-8=126.6%
+Sem mitigação (com limite de Q)               NAO CONVERGE (QLIM NEWT RCVG RMON)
+Capacitores 30/20/30 Mvar (B7/B8/B9)          Vmin=0.912 (B9)  Pg1=355.6  Qg1=107.6  Qg2=54.9  perdas=14.1  T1-3=123.8%  LT3-8=116.2%
+2º circuito da LT 3-8                         NAO CONVERGE (QLIM NEWT RCVG RMON)
+Nova LT 3-9                                   Vmin=0.923 (B7)  Pg1=347.8  Qg1=111.6  Qg2=53.7  perdas=6.3  T1-3=121.8%  LT3-8=70.3%
+GD de 100 MW na barra 9                       Vmin=0.900 (B9)  Pg1=247.4  Qg1=81.1  Qg2=62.8  perdas=5.9  T1-3=86.8%  LT3-8=81.3%
+GD 100 MW + capacitores 30/20/30 Mvar         Vmin=0.980 (B5)  Pg1=246.5  Qg1=23.7  Qg2=7.9  perdas=5.0  T1-3=82.5%  LT3-8=76.0%

@@ -1,32 +1,35 @@
-# Letra E — Estratégia de Melhoria para o Pior Cenário (`150%` Simultâneo)
+# Letra E — Estratégia de Melhoria para o Pior Cenário (cargas 7, 8 e 9 em 150%)
 
-**Status:** ✅ **CONCLUÍDO** *(falta só rodar os dois `.PWF` no ANAREDE e exportar os `.rel`)*
+**Status:** ✅ **CONCLUÍDO** — todos os resultados foram obtidos no **ANAREDE** (Newton-Raphson + **QLIM**).
 
-## 📁 Arquivos desta Pasta
+## 🔎 Resultado
+| Alternativa (150%) | Resultado no ANAREDE |
+| :--- | :--- |
+| Sem mitigação, **com** limite de reativos | ❌ não converge (sem ponto de operação) |
+| Capacitores 30/20/30 Mvar (barras 7/8/9) | ❌ V9 = 0,912 pu · Trafo 1-3 = 123,8% · Ger1 = 355,6 MW |
+| 2º circuito da LT 3-8 | ❌ diverge (Ger1 atinge o limite de reativos) |
+| Nova LT 3-9 (até a barra de pior tensão) | ❌ Vmin = 0,923 pu · Trafo 1-3 = 121,8% · Ger1 = 347,8 MW |
+| GD 100 MW na barra 9 | ❌ V9 = 0,900 pu |
+| **GD 100 MW + capacitores 30/20/30 Mvar** | ✅ V entre 0,980 e 0,997 pu · Trafo 1-3 = 82,5% · LT 3-8 = 76,0% · Ger1 = 246,5 MW · perdas 17,4 → 5,0 MW |
 
+Motivo central: com o Ger2 fixo em 100 MW, o Ger1 precisaria gerar ~350 MW (máximo de 250 MW). Só geração perto da carga resolve; os capacitores corrigem a tensão.
+
+## 📁 Arquivos
 | Arquivo | Descrição |
 | :--- | :--- |
-| `STB9_ALL150.PWF` | Pior cenário (cargas 7, 8 e 9 em 150%), sem mitigação. |
-| `STB9_ALL150_MITIGADO.PWF` | Pior cenário + **GD de 100 MW na barra 9** (campo `Pg` da barra PQ) + **bancos de capacitores de 30/20/30 Mvar nas barras 7/8/9** (campo `Sh`). |
-| `fluxo_stb9.py` | Fluxo de carga Newton-Raphson que lê o `.PWF`. Reproduz o ANAREDE (caso base e ALL_150) com erro < 0,001 pu. Usado para testar as alternativas. |
-| `letra_e.py` | Compara as alternativas, gera os `.PWF`, a tabela e a figura, e faz as verificações de manobra, carga leve e perda da GD. |
-| `tabela_alternativas_letra_e.tex` | Tabela das 8 alternativas avaliadas (valores que violam limites em vermelho; requer `xcolor` e `graphicx`). |
-| `figuras/fig_letra_e_carregamento.(pdf/png)` | Carregamento e perdas por circuito, antes × depois. |
-| `texto_letras_e_f.tex` | Texto pronto das Letras E e F para a seção de Resultados do artigo (inclui as figuras e chama as duas tabelas com `\input`). |
-| `resultados_letra_e.json`, `saida_letra_e.txt` | Resultados numéricos (o `.json` é lido pela Letra F). |
+| `STB9_ALL150.PWF` / `ALL_150_QLIM_nao_convergente.rel` | Pior cenário com QLIM → não converge |
+| `casos_anarede/E1..E4_*.PWF` e `.rel` | Alternativas isoladas (capacitores, LT 3-8, GD, LT 3-9), entrada e relatório do ANAREDE |
+| `STB9_ALL150_MITIGADO.PWF` / `RBAR_RLIN_ALL150_MITIGADO.rel` | Estratégia adotada (GD + capacitores) |
+| `tabela_alternativas_letra_e.tex` | Tabela do artigo (gerada a partir dos `.rel`) |
+| `figuras/fig_letra_e_carregamento` | Carregamento e perdas por circuito, antes × depois |
+| `texto_letras_e_f.tex` | **Texto das letras E e F para o artigo** |
+| `ler_anarede.py` | Lê os relatórios `.rel` e as curvas `.plt` do ANAREDE (não calcula fluxo) |
+| `resultados_letra_e.py` | Gera a tabela e a figura a partir dos `.rel` |
+| `fluxo_stb9.py` | Fluxo de carga Newton-Raphson programado em Python (para o anexo "códigos programados"); usado só para conferir o ANAREDE |
 
-## 🔎 Principais resultados
-* **ALL_150 do ANAREDE (Letra D) foi rodado sem limite de reativos:** Ger2 = 117,8 Mvar (> 96) e Ger1 = 178,7 Mvar (> 122) e 358,9 MW (> 250). **Com `QLIM` o caso não converge** — está além do ponto de colapso de tensão (λmax = 1,456).
-* Só capacitores corrigem a tensão, mas o Trafo 1-3 continua em ~119% e o Ger1 acima de 350 MW. 2º circuito 3-8 não alivia o trafo.
-* **Solução adotada (GD 100 MW B9 + 30/20/30 Mvar):** V entre 0,980 e 0,997 pu; Ger1 = 246,5 MW / 23,7 Mvar; Ger2 = 7,9 Mvar; Trafo 1-3 = 82,5%; LT 3-8 = 76,0%; perdas 17,4 → 5,0 MW.
-* Manobra de um banco: ΔV máx = 4,9% (< 10%, obs. viii do Adendo I). Em carga leve os bancos devem ser desligados (1,176 pu se ligados).
-
-## ▶️ Como reproduzir
+## ▶️ Como regenerar tabela e figura
 ```powershell
 pip install numpy matplotlib
 cd "Letra E"
-python letra_e.py
+python resultados_letra_e.py
 ```
-Se o ANAREDE não aceitar geração (`Pg`) em barra PQ, modele a GD como redução de carga na barra 9: `Pl = 12,5 MW` em vez de `112,5` e `Pg` vazio (resultado idêntico).
-
-No ANAREDE: abrir `STB9_ALL150_MITIGADO.PWF`, rodar `FP` com `NEWT` e **`QLIM`**, e salvar `RBAR`/`RLIN` nesta pasta. Rodar também `STB9_ALL150.PWF` com `QLIM` para registrar a não convergência.
