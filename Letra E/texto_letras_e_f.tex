@@ -1,0 +1,79 @@
+% =====================================================================
+% Letras (e) e (f) - texto para a secao "Resultados e Discussoes"
+% Requer no preambulo: \usepackage{graphicx}, \usepackage{xcolor}
+% Figuras: suba para o Overleaf os PDFs de "Letra E/figuras" e "Letra F/figuras"
+% Tabelas: \input{tabela_alternativas_letra_e} e \input{tabela_letra_f}
+% =====================================================================
+
+\subsection{Estratégia de melhoria do perfil de tensão no pior cenário}
+\label{sec:letra_e}
+
+O pior cenário analisado corresponde às cargas das barras 7, 8 e 9 elevadas simultaneamente a 150\% do valor nominal, o que totaliza 349,5~MW nessas três barras e 441,5~MW no sistema. Na solução obtida pelo ANAREDE, todas as barras PQ violam o limite inferior de 0,95~pu, com destaque para as barras 9 (0,807~pu), 7 (0,837~pu) e 8 (0,861~pu), justamente as mais afastadas eletricamente dos geradores. O transformador elevador 1--3 opera com 133,6\% e a LT 3--8 com 126,6\% de sua capacidade normal, e as perdas ativas chegam a 17,4~MW, mais que o triplo do caso base.
+
+Essa solução, entretanto, só existe porque os limites de potência reativa das máquinas não foram impostos: o Ger2 fornece 117,8~Mvar (limite de 96~Mvar) e o Ger1 fornece 178,7~Mvar (limite de 122~Mvar) e 358,9~MW, bem acima de sua capacidade de 250~MW. Quando o limite de reativos do Ger2 é respeitado (conversão da barra 2 de PV para PQ ao atingir 96~Mvar), o fluxo de carga não converge. Como se mostra na Seção~\ref{sec:letra_f}, a ausência de solução não é um problema numérico, e sim o fato de o ponto de operação estar além do ponto de máximo carregamento do sistema: sem intervenção, a rede não consegue atender 150\% de carga nas barras 7, 8 e 9.
+
+O diagnóstico indica dois problemas distintos, que exigem medidas distintas:
+\begin{itemize}
+\item \textbf{déficit de potência reativa} próximo às cargas, que causa a queda de tensão e esgota a reserva de reativos dos geradores;
+\item \textbf{déficit de potência ativa local}, que obriga toda a energia a ser importada pelo corredor Ger1 $\rightarrow$ trafo 1--3 $\rightarrow$ LT 3--8, sobrecarregando-o e levando o Ger1 além da sua potência máxima.
+\end{itemize}
+
+Para escolher a estratégia, foram avaliadas as alternativas sugeridas no enunciado com um fluxo de carga Newton-Raphson implementado em Python a partir do mesmo arquivo \texttt{.PWF} usado no ANAREDE (o código reproduz os resultados do ANAREDE com diferenças inferiores a 0,001~pu). A Tabela~\ref{tab:alternativas_e} resume os resultados.
+
+\input{tabela_alternativas_letra_e}
+
+Os bancos de capacitores sozinhos recuperam as tensões quando bem dimensionados (50/40/60~Mvar), mas não resolvem o problema de potência ativa: o transformador 1--3 permanece em cerca de 119\% e o Ger1 continua acima de 350~MW. O segundo circuito da LT 3--8 alivia essa linha, mas não o transformador nem o Ger1, e sozinho mantém a barra 9 em 0,861~pu. Já a geração distribuída (GD) de 100~MW na barra 9, com fator de potência unitário, atua sobre a causa principal: ao suprir localmente parte da carga, reduz o fluxo no corredor 1--3--8 e traz o Ger1 para 247~MW, mas sozinha mantém a barra 9 em 0,900~pu.
+
+A estratégia adotada combina as duas medidas: \textbf{GD de 100~MW na barra 9 e bancos de capacitores shunt de 30, 20 e 30~Mvar nas barras 7, 8 e 9}, respectivamente (80~Mvar no total). Com ela, todas as barras de carga (PQ) ficam entre 0,980 e 0,997~pu, o Ger1 passa a gerar 246,5~MW e 23,7~Mvar e o Ger2 7,9~Mvar (todos dentro dos limites), o transformador 1--3 cai para 82,5\% e a LT 3--8 para 76,0\%. As perdas ativas caem de 17,4~MW para 5,0~MW (redução de 71\%), valor inferior até ao do caso base (5,4~MW), pois a potência passa a ser gerada perto do consumo (Fig.~\ref{fig:carregamento_e}). O arquivo \texttt{STB9\_ALL150\_MITIGADO.PWF} contém esse caso para o ANAREDE.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_letra_e_carregamento.pdf}
+\caption{Carregamento (em \% da capacidade normal) e perdas ativas por circuito no cenário de 150\%, antes e depois da mitigação.}
+\label{fig:carregamento_e}
+\end{figure*}
+
+Três verificações complementares foram feitas:
+\begin{itemize}
+\item \textbf{Manobra dos bancos:} a retirada de um banco por vez provoca variação máxima de tensão de 4,9\% (banco da barra 9), abaixo do limite de 10\% da observação (viii) do Adendo~I.
+\item \textbf{Carga leve:} com as cargas a 25\%, manter os bancos ligados elevaria a tensão a 1,176~pu. Os bancos devem, portanto, ser \emph{manobráveis} (ligados apenas nos patamares de carga pesada), e o despacho da GD deve acompanhar a carga.
+\item \textbf{Perda da GD:} com os bancos ligados e a GD fora de operação, a tensão mínima cai para 0,912~pu e o Ger1 volta a 356~MW. A GD é, portanto, um recurso crítico nesse patamar de carga, e sua indisponibilidade exigiria corte de carga ou reforço adicional da transmissão (por exemplo, o segundo circuito 3--8).
+\end{itemize}
+
+\subsection{Perfil de tensão antes e depois e estabilidade de tensão}
+\label{sec:letra_f}
+
+A Fig.~\ref{fig:perfil_f} e a Tabela~\ref{tab:antes_depois_f} comparam as tensões das nove barras no cenário de 150\% antes e depois da estratégia adotada. As maiores elevações ocorrem nas barras de carga mais distantes dos geradores: 18,6 pontos percentuais na barra 9, 14,6 na barra 7 e 12,5 na barra 8. Depois da mitigação, nenhuma barra viola a faixa de 0,95 a 1,05~pu. Ressalta-se que a condição ``antes'' corresponde à solução do ANAREDE sem limite de reativos, que já é otimista, pois o caso real não tem solução.
+
+\input{tabela_letra_f}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_letra_f_perfil.pdf}
+\caption{Perfil de tensão nas nove barras no cenário de 150\%, antes e depois da mitigação. A faixa sombreada indica os limites operativos.}
+\label{fig:perfil_f}
+\end{figure}
+
+Para avaliar a estabilidade de tensão, foram traçadas as curvas P--V da barra 9 (a mais crítica) escalonando as cargas das barras 7, 8 e 9 por um fator $\lambda$, com fator de potência constante, a partir do caso base (Fig.~\ref{fig:pv_f}). As curvas foram obtidas por continuação, usando a tensão da barra 9 como parâmetro, o que permite percorrer o ``nariz'' da curva, onde o Jacobiano do fluxo de carga se torna singular e o método de Newton-Raphson convencional deixa de convergir. O limite de 96~Mvar do Ger2 foi respeitado; a mudança brusca de inclinação (em $V_9 \approx 0{,}84$~pu antes e $0{,}86$~pu depois da mitigação) marca o instante em que o Ger2 atinge esse limite e a barra 2 perde o controle de tensão. Como no ANAREDE, a barra de referência (Ger1) não tem limites impostos durante o traçado; o ponto em que ela atinge sua potência máxima de 250~MW está marcado com um ``$\times$'' em cada curva.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_letra_f_pv.pdf}
+\caption{Curvas P--V da barra 9 com as cargas das barras 7, 8 e 9 escalonadas, antes e depois da mitigação. A linha tracejada indica o cenário de 150\% e o símbolo $\times$, o ponto em que o Ger1 atinge 250~MW.}
+\label{fig:pv_f}
+\end{figure}
+
+Antes da mitigação, o ponto de máximo carregamento ocorre em $\lambda_{\max} = 1{,}456$, ou seja, as cargas das barras 7, 8 e 9 só podem crescer 45,6\% em relação ao caso base antes do colapso de tensão. O cenário de 150\% está além desse ponto (margem de $-2{,}9\%$), o que explica a não convergência do fluxo de carga com limite de reativos. Depois da mitigação, $\lambda_{\max}$ passa a 1,964, o que corresponde a uma margem de 30,9\% em relação ao cenário de 150\%, uma folga ampla do ponto de vista da estabilidade de tensão.
+
+Essa margem, porém, deve ser lida em conjunto com a capacidade de geração. Antes da mitigação, o Ger1 já ultrapassa 250~MW em $\lambda = 1{,}08$; depois, isso ocorre em $\lambda = 1{,}51$, ou seja, praticamente no próprio cenário de 150\% (o Ger1 opera a 246,5~MW). Assim, a rede mitigada suportaria eletricamente um crescimento de carga muito maior, mas qualquer aumento além de 150\% exigiria nova geração (por exemplo, ampliar a GD ou redespachar o Ger2, que opera a 100~MW de um máximo de 200~MW). Isso mostra que, no STB-9, o limite prático de carregamento passa a ser a capacidade de geração, e não mais a estabilidade de tensão.
+
+A curva Q--V da barra 9 no cenário de 150\% (Fig.~\ref{fig:qv_f}) confirma o diagnóstico. Ela é obtida conectando à barra um compensador síncrono fictício e registrando a potência reativa que ele precisa injetar para manter cada valor de tensão. Antes da mitigação, o mínimo da curva é positivo (+10,8~Mvar): mesmo no ponto mais favorável, a rede precisaria de reativo externo na barra 9 para ter solução, o que caracteriza instabilidade de tensão. Depois da mitigação, o mínimo é de $-87{,}5$~Mvar, ou seja, a barra 9 dispõe de uma reserva de cerca de 87~Mvar antes do colapso. A inclinação positiva da curva no ponto de operação ($\partial V / \partial Q > 0$) indica que o sistema está no ramo estável, no qual injetar reativos eleva a tensão.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_letra_f_qv.pdf}
+\caption{Curvas Q--V da barra 9 no cenário de 150\%. O mínimo positivo antes da mitigação indica ausência de ponto de operação; o mínimo negativo depois indica a reserva de reativos da barra.}
+\label{fig:qv_f}
+\end{figure}
+
+Conclui-se que o problema do cenário de 150\% não é apenas de perfil de tensão, mas de estabilidade de tensão. A compensação capacitiva sozinha eleva as tensões e afasta o colapso ($\lambda_{\max} = 1{,}646$), mas deixa o corredor de transmissão sobrecarregado. A combinação com geração local resolve simultaneamente a tensão, as sobrecargas, o despacho do Ger1 e as perdas, e garante uma margem confortável de estabilidade de tensão; o crescimento de carga além desse patamar passa a depender de geração adicional.

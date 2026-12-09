@@ -1,0 +1,37 @@
+Alternativa                                          Vmin    Pg1   Qg1   Qg2  Perdas  T1-3   LT3-8
+Sem mitigação (ANAREDE, sem limite de Q)             0.807  358.9 178.7 117.8  17.42 133.6% 126.6%
+Sem mitigação (com limite de Q do Ger2)              NAO CONVERGE (colapso de tensao)
+Capacitores 30/20/30 Mvar (B7/B8/B9)                 0.912  355.6 107.6  54.9  14.06 123.8% 116.2%
+Capacitores 50/40/60 Mvar (B7/B8/B9)                 0.981  354.2  42.1  -3.7  12.73 118.9% 111.6%
+2º circuito LT 3-8                                   0.861  353.0 129.0  78.7  11.51 125.3%  65.4%
+2º circuito LT 3-8 + cap. 40/30/50 Mvar              0.987  350.7  26.6  -2.0   9.17 117.2%  60.7%
+GD 100 MW na B9                                      0.900  247.4  81.1  62.8   5.94  86.8%  81.3%
+GD 100 MW na B9 + cap. 30/20/30 Mvar                 0.980  246.5  23.7   7.9   4.98  82.5%  76.0%
+
+Caso mitigado - tensoes: [1.    1.    0.996 0.997 0.98  0.991 0.983 0.987 0.992]
+Caso mitigado - angulos: [  0.   -9.3  -7.6 -13.7 -12.7 -15.2 -16.5 -15.1 -16.6]
+
+Circuito  P(MW)   Q(Mvar)  Perda(MW)  Carr.antes  Carr.depois
+1-3        246.5     23.7      0.00      133.6%       82.5%
+2-4        100.0      7.9      0.00       59.4%       38.6%
+3-5         95.1     -3.3      1.55       76.7%       47.8%
+3-8        151.4     -5.8      2.31      126.6%       76.0%
+4-7         63.6      3.4      0.38       64.4%       33.2%
+5-7         38.5    -23.3      0.52       44.3%       23.0%
+6-4        -36.3    -10.5      0.11       23.5%       19.1%
+7-9         -0.7    -19.0      0.01       33.9%        9.7%
+8-6          0.7    -17.6      0.00       23.4%        8.9%
+8-9         13.3    -23.6      0.09       40.7%       13.7%
+
+Retirada de um banco por vez (criterio: variacao de tensao <= 10%):
+  banco da barra 7: dV max = 3.46%  (Vmin = 0.949 pu)
+  banco da barra 8: dV max = 2.03%  (Vmin = 0.967 pu)
+  banco da barra 9: dV max = 4.94%  (Vmin = 0.943 pu)
+
+Saida da GD (bancos ligados): Vmin = 0.912 pu, Pg1 = 356 MW
+
+Carga leve (cargas 7, 8 e 9 em 25%):
+  bancos desligados  Vmax = 1.069 pu
+  bancos ligados     Vmax = 1.176 pu
+Conferencia STB9_ALL150.PWF: V = [1.    1.    0.925 0.913 0.87  0.886 0.837 0.861 0.807]
+Conferencia STB9_ALL150_MITIGADO.PWF: V = [1.    1.    0.996 0.997 0.98  0.991 0.983 0.987 0.992]

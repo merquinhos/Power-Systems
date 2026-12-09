@@ -1,17 +1,32 @@
 # Letra E — Estratégia de Melhoria para o Pior Cenário (`150%` Simultâneo)
 
-**Status:** ⏳ **A FAZER**
-
-> **Enunciado:** *e) Para o pior cenário, isto é, quando as cargas estão em 150%, analisar quais barras estão com uma queda de tensão acentuada e qual seria a melhor estratégia para melhorar esse perfil de tensão. (Dica: pode adicionar uma nova linha de transmissão de interligação para as barras com pior perfil de tensão, ou pode adicionar uma fonte de geração distribuída nas barras com pior perfil de tensão, ou adicionar compensadores capacitivos ou outra estratégia para melhorar o perfil de tensões no sistema).*
-
----
+**Status:** ✅ **CONCLUÍDO** *(falta só rodar os dois `.PWF` no ANAREDE e exportar os `.rel`)*
 
 ## 📁 Arquivos desta Pasta
-*(Ainda não há arquivos simulados nesta pasta — adicionar aqui os `.PWF`, `.rel` e scripts referentes à mitigação.)*
 
----
+| Arquivo | Descrição |
+| :--- | :--- |
+| `STB9_ALL150.PWF` | Pior cenário (cargas 7, 8 e 9 em 150%), sem mitigação. |
+| `STB9_ALL150_MITIGADO.PWF` | Pior cenário + **GD de 100 MW na barra 9** (campo `Pg` da barra PQ) + **bancos de capacitores de 30/20/30 Mvar nas barras 7/8/9** (campo `Sh`). |
+| `fluxo_stb9.py` | Fluxo de carga Newton-Raphson que lê o `.PWF`. Reproduz o ANAREDE (caso base e ALL_150) com erro < 0,001 pu. Usado para testar as alternativas. |
+| `letra_e.py` | Compara as alternativas, gera os `.PWF`, a tabela e a figura, e faz as verificações de manobra, carga leve e perda da GD. |
+| `tabela_alternativas_letra_e.tex` | Tabela das 8 alternativas avaliadas (valores que violam limites em vermelho; requer `xcolor` e `graphicx`). |
+| `figuras/fig_letra_e_carregamento.(pdf/png)` | Carregamento e perdas por circuito, antes × depois. |
+| `texto_letras_e_f.tex` | Texto pronto das Letras E e F para a seção de Resultados do artigo (inclui as figuras e chama as duas tabelas com `\input`). |
+| `resultados_letra_e.json`, `saida_letra_e.txt` | Resultados numéricos (o `.json` é lido pela Letra F). |
 
-## 📌 O que falta fazer
-- [ ] Diagnosticar a partir de `../Letra D/cenarios/ALL/ALL_150.rel` as barras mais críticas (`Bar-9`: $0{,}807\text{ pu}$; `Bar-7`: $0{,}837\text{ pu}$; `Bar-8`: $0{,}861\text{ pu}$) e os gargalos (`Trafo 1-3` em $133{,}6\%$ e `LT 3-8` em $126{,}6\%$).
-- [ ] Escolher e justificar a estratégia de melhoria (ex.: compensação reativa shunt / bancos de capacitores, geração distribuída próxima às cargas 7–9 para aliviar `Ger1` e `LT 3-8`, ou reforço com nova LT).
-- [ ] Montar o arquivo `.PWF` mitigado a partir do cenário `ALL_150`, rodar no ANAREDE (com `QLIM` verificado) e salvar aqui o `.PWF` e o `.rel` de saída.
+## 🔎 Principais resultados
+* **ALL_150 do ANAREDE (Letra D) foi rodado sem limite de reativos:** Ger2 = 117,8 Mvar (> 96) e Ger1 = 178,7 Mvar (> 122) e 358,9 MW (> 250). **Com `QLIM` o caso não converge** — está além do ponto de colapso de tensão (λmax = 1,456).
+* Só capacitores corrigem a tensão, mas o Trafo 1-3 continua em ~119% e o Ger1 acima de 350 MW. 2º circuito 3-8 não alivia o trafo.
+* **Solução adotada (GD 100 MW B9 + 30/20/30 Mvar):** V entre 0,980 e 0,997 pu; Ger1 = 246,5 MW / 23,7 Mvar; Ger2 = 7,9 Mvar; Trafo 1-3 = 82,5%; LT 3-8 = 76,0%; perdas 17,4 → 5,0 MW.
+* Manobra de um banco: ΔV máx = 4,9% (< 10%, obs. viii do Adendo I). Em carga leve os bancos devem ser desligados (1,176 pu se ligados).
+
+## ▶️ Como reproduzir
+```powershell
+pip install numpy matplotlib
+cd "Letra E"
+python letra_e.py
+```
+Se o ANAREDE não aceitar geração (`Pg`) em barra PQ, modele a GD como redução de carga na barra 9: `Pl = 12,5 MW` em vez de `112,5` e `Pg` vazio (resultado idêntico).
+
+No ANAREDE: abrir `STB9_ALL150_MITIGADO.PWF`, rodar `FP` com `NEWT` e **`QLIM`**, e salvar `RBAR`/`RLIN` nesta pasta. Rodar também `STB9_ALL150.PWF` com `QLIM` para registrar a não convergência.
