@@ -1,0 +1,55 @@
+CEPEL - Centro de Pesquisas de Energia Eletrica - ANAREDE V11.07.00
+
+ STB-9 - 150% + GD 100 MW NA BARRA 9 + CAPACITORES 30/20/30 MVAR                 
+ RELATORIO DE EXECUCAO DO FLUXO DE POTENCIA CONTINUADO
+
+ Opcoes Ativadas: QLIM NEWT RCVG RMON FILE 80CO
+
+ X----X----------------X--------------------------X-------------X---------X
+                            AUMENTO DA CARGA                               
+  NUM.   CONVERGENCIA        ATIVA E REATIVA (%)   CARGA DA AREA PASSO MAX 
+          STATUS    P/Q  MAXIMO    AREA    SISTEMA   MW / Mvar    P/Q (%)  
+ X----X------------X---X--------X--------X--------X-------------X---------X
+
+     0 Convergente    0    0.000    0.000    0.000   349.50 MW      2.0000
+                      0    0.000    0.000    0.000   162.00 Mvar    2.0000
+     1 Convergente    2    2.000    2.000    1.583   356.49 MW      2.0000
+                      2    2.000    2.000    1.565   165.24 Mvar    2.0000
+     2 Convergente    2    4.000    4.000    3.166   363.48 MW      2.0000
+                      2    4.000    4.000    3.130   168.48 Mvar    2.0000
+     3 Convergente    2    6.000    6.000    4.750   370.47 MW      2.0000
+                      2    6.000    6.000    4.696   171.72 Mvar    2.0000
+     4 Convergente    2    8.000    8.000    6.333   377.46 MW      2.0000
+                      2    8.000    8.000    6.261   174.96 Mvar    2.0000
+     5 Convergente    2   10.000   10.000    7.916   384.45 MW      2.0000
+                      2   10.000   10.000    7.826   178.20 Mvar    2.0000
+     6 Convergente    2   12.000   12.000    9.499   391.44 MW      2.0000
+                      2   12.000   12.000    9.391   181.44 Mvar    2.0000
+     7 Convergente    2   14.000   14.000   11.083   398.43 MW      2.0000
+                      2   14.000   14.000   10.957   184.68 Mvar    2.0000
+     8 Convergente    2   16.000   16.000   12.666   405.42 MW      2.0000
+                      2   16.000   16.000   12.522   187.92 Mvar    2.0000
+     9 Convergente    2   18.000   18.000   14.249   412.41 MW      2.0000
+                      2   18.000   18.000   14.087   191.16 Mvar    2.0000
+    10 Convergente    2   20.000   20.000   15.832   419.40 MW      2.0000
+                      2   20.000   20.000   15.652   194.40 Mvar    2.0000
+    11 Convergente    2   22.000   22.000   17.416   426.39 MW      2.0000
+                      2   22.000   22.000   17.217   197.64 Mvar    2.0000
+    12 Convergente    2   24.000   24.000   18.999   433.38 MW      2.0000
+                      2   24.000   24.000   18.783   200.88 Mvar    2.0000
+    13 Nao Converg.  31                                             2.0000
+                     31                                             2.0000
+    14 Nao Converg.  31                                             1.0000
+                     31                                             1.0000
+    15 Convergente    2   24.500   24.500   19.395   435.13 MW      0.5000
+                      2   24.500   24.500   19.174   201.69 Mvar    0.5000
+    16 Nao Converg.  31                                             0.5000
+                     31                                             0.5000
+    17 Nao Converg.  31                                             0.2500
+                     31                                             0.2500
+    18 Nao Converg.  31                                             0.1250
+                     31                                             0.1250
+    19 Nao Converg.  31                                             0.0625
+                     31                                             0.0625
+ 
+ Atingido incremento minimo
