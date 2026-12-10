@@ -20,9 +20,9 @@ Motivo central: com o Ger2 fixo em 100 MW, o Ger1 precisaria gerar ~350 MW (máx
 | `STB9_ALL150.PWF` / `ALL_150_QLIM_nao_convergente.rel` | Pior cenário com QLIM → não converge |
 | `casos_anarede/E1..E4_*.PWF` e `.rel` | Alternativas isoladas (capacitores, LT 3-8, GD, LT 3-9), entrada e relatório do ANAREDE |
 | `STB9_ALL150_MITIGADO.PWF` / `RBAR_RLIN_ALL150_MITIGADO.rel` | Estratégia adotada (GD + capacitores) |
-| `tabela_alternativas_letra_e.tex` | Tabela do artigo (gerada a partir dos `.rel`) |
+| `tabela_alternativas_letra_e_latex.tex` | Tabela do artigo em LaTeX (gerada a partir dos `.rel`) |
 | `figuras/fig_letra_e_carregamento` | Carregamento e perdas por circuito, antes × depois |
-| `texto_letras_e_f.tex` | **Texto das letras E e F para o artigo** |
+| `texto_letras_e_f_latex.tex` | **Texto em LaTeX das letras E e F para o artigo** |
 | `ler_anarede.py` | Lê os relatórios `.rel` e as curvas `.plt` do ANAREDE (não calcula fluxo) |
 | `resultados_letra_e.py` | Gera a tabela e a figura a partir dos `.rel` |
 | `fluxo_stb9.py` | Fluxo de carga Newton-Raphson programado em Python (para o anexo "códigos programados"); usado só para conferir o ANAREDE |

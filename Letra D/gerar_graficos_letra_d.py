@@ -289,15 +289,17 @@ def salvar_tabela_latex(todos_dados: dict[str, dict[int, dict]]) -> None:
                 viol.append("$Q_g>Q_{\\max}$")
             viol_str = ", ".join(viol) if viol else "Nenhuma"
 
+            fcm = lambda x: f"{x:.1f}".replace(".", ",")
+            fv = lambda x: f"{x:.3f}".replace(".", ",")
             linhas_tex.append(
-                f"{rotulos[blk]} & {p}\\% & {d['carga_total']:.1f} & "
-                f"{vmin:.3f} (B{bmin}) & {vmax:.3f} (B{bmax}) & {d['perda_total']:.1f} & "
-                f"{d['pg1']:.1f} & {rmax[0]}--{rmax[1]} ({lmax:.1f}\\%) & {viol_str} \\\\"
+                f"{rotulos[blk]} & {p}\\% & {fcm(d['carga_total'])} & "
+                f"{fv(vmin)} (B{bmin}) & {fv(vmax)} (B{bmax}) & {fcm(d['perda_total'])} & "
+                f"{fcm(d['pg1'])} & {rmax[0]}--{rmax[1]} ({fcm(lmax)}\\%) & {viol_str} \\\\"
             )
         linhas_tex.append("\\hline")
 
     linhas_tex += ["\\end{tabular}", "\\end{table*}"]
-    out = Path(__file__).resolve().parent / "tabela_letra_d.tex"
+    out = Path(__file__).resolve().parent / "tabela_letra_d_latex.tex"
     out.write_text("\n".join(linhas_tex) + "\n", encoding="utf-8")
 
 

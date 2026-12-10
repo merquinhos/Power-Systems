@@ -9,7 +9,7 @@ Entradas (todas geradas pelo ANAREDE, opcoes NEWT + QLIM):
   casos_anarede/E4_ALL150_nova_LT_3_9.rel        alternativa 2b: nova LT 3-9
   RBAR_RLIN_ALL150_MITIGADO.rel                  estrategia adotada: GD 100 MW + capacitores 30/20/30
 
-Saidas: tabela_alternativas_letra_e.tex, figuras/fig_letra_e_carregamento.(pdf|png), resumo_letra_e.txt
+Saidas: tabela_alternativas_letra_e_latex.tex, figuras/fig_letra_e_carregamento.(pdf|png), resumo_letra_e.txt
 Executar a partir da pasta "Letra E":  python resultados_letra_e.py
 """
 from pathlib import Path
@@ -68,7 +68,7 @@ Alternativa & $V_{\min}$ PQ (pu) & $P_{G1}$ (MW) & $Q_{G1}$ / $Q_{G2}$ (Mvar) & 
 \end{tabular}}
 \end{table*}
 """
-(AQUI / "tabela_alternativas_letra_e.tex").write_text(tex, encoding="utf-8")
+(AQUI / "tabela_alternativas_letra_e_latex.tex").write_text(tex, encoding="utf-8")
 (AQUI / "resumo_letra_e.txt").write_text("\n".join(resumo) + "\n", encoding="utf-8")
 print("\n".join(resumo))
 

@@ -1,0 +1,66 @@
+% =====================================================================
+% Letra (d) - texto para a secao "Resultados e Discussoes"
+% Requer no preambulo: \usepackage{graphicx}
+% Figuras (PDF): fig_letra_d_B7.pdf, fig_letra_d_B8.pdf,
+%                fig_letra_d_B9.pdf, fig_letra_d_ALL.pdf, fig_letra_d_resumo.pdf
+% Tabela: \input{tabela_letra_d_latex}
+% =====================================================================
+
+\subsection{Variação de carga nas barras 7, 8 e 9 e análise da rede}
+\label{sec:letra_d}
+
+Para avaliar a sensibilidade do STB-9 diante de desvios de demanda, as cargas das barras 7, 8 e 9 foram variadas nos patamares de 25\%, 50\%, 100\% (caso base), 125\% e 150\% (sobrecarga), mantendo o fator de potência constante. Analisaram-se três cenários individuais (variando apenas uma barra por vez e mantendo as outras duas em 100\%) e um cenário simultâneo (variando as três barras conjuntamente). Todos os 16 novos cenários foram simulados no ANAREDE via método de Newton-Raphson; os resultados consolidados encontram-se na Tabela~\ref{tab:resumo_letra_d} e nas Figs.~\ref{fig:letra_d_b7}--\ref{fig:letra_d_resumo}.
+
+\input{tabela_letra_d_latex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_d_B7.pdf}
+\caption{Variação isolada de carga na Barra~7 (Barras~8 e~9 fixas em 100\%): (a) perfil de tensão nas nove barras; (b) perdas ativas por linha de transmissão.}
+\label{fig:letra_d_b7}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_d_B8.pdf}
+\caption{Variação isolada de carga na Barra~8 (Barras~7 e~9 fixas em 100\%): (a) perfil de tensão nas nove barras; (b) perdas ativas por linha de transmissão.}
+\label{fig:letra_d_b8}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_d_B9.pdf}
+\caption{Variação isolada de carga na Barra~9 (Barras~7 e~8 fixas em 100\%): (a) perfil de tensão nas nove barras; (b) perdas ativas por linha de transmissão.}
+\label{fig:letra_d_b9}
+\end{figure*}
+
+\subsubsection{Cenários individuais (Barras 7, 8 e 9 isoladas)}
+Nos regimes de carga leve (25\% e 50\%) aplicados individualmente em cada uma das barras (Figs.~\ref{fig:letra_d_b7}--\ref{fig:letra_d_b9}), o perfil de tensão permanece integralmente dentro da faixa operativa ($0{,}95$ a $1{,}05$~pu), variando entre $0{,}974$~pu e $1{,}012$~pu. As perdas ativas totais reduzem-se de $5{,}4$~MW (caso base) para a faixa de $2{,}5$ a $4{,}0$~MW, e nenhum circuito se aproxima do limite térmico ($C_n$).
+
+Nos patamares de sobrecarga individual (125\% e 150\%), observa-se que:
+\begin{itemize}
+\item \textbf{Estado das linhas:} nenhuma LT ou transformador ultrapassa 100\% de $C_n$, embora o Trafo~1--3 alcance carregamentos elevados a 150\% ($92{,}0\%$ em B7, $93{,}6\%$ em B9 e $95{,}7\%$ em B8). Entre as linhas, a LT~3--8 segue como o corredor mais solicitado e responsável pelas maiores perdas ($2{,}65$~MW em B7\_150, $3{,}32$~MW em B8\_150 e $2{,}88$~MW em B9\_150).
+\item \textbf{Perfil de tensão e geração:} já ocorrem violações de subtensão ($V < 0{,}95$~pu) nas barras mais distantes das usinas desde o patamar de 125\% (atingindo $0{,}934$~pu, $0{,}939$~pu e $0{,}928$~pu na Barra~9 para B7, B8 e B9, respectivamente). A 150\%, a Barra~9 cai para $0{,}914$~pu (B7), $0{,}925$~pu (B8) e $0{,}901$~pu (B9), evidenciando que a \textbf{Barra~9 é a mais sensível eletricamente} do sistema. Além disso, o Gerador~1 supera seu limite de potência ativa máxima ($250$~MW) nos três cenários a 150\% ($267{,}1$ a $277{,}5$~MW) e já a 125\% nos casos B8 ($253{,}8$~MW) e B9 ($250{,}7$~MW).
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_d_ALL.pdf}
+\caption{Variação simultânea de carga nas Barras~7, 8 e~9: (a) perfil de tensão nas nove barras; (b) perdas ativas por linha de transmissão.}
+\label{fig:letra_d_all}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_d_resumo.pdf}
+\caption{Comparativo global dos quatro blocos de variação de carga: (a) perdas ativas totais na rede; (b) maior carregamento percentual entre os circuitos.}
+\label{fig:letra_d_resumo}
+\end{figure*}
+
+\subsubsection{Cenário simultâneo (Barras 7, 8 e 9 conjuntas)}
+Quando as três barras variam simultaneamente (Fig.~\ref{fig:letra_d_all}), os efeitos extremos ficam acentuados tanto em carga leve quanto em sobrecarga:
+\begin{itemize}
+\item \textbf{Sobretensão em carga leve (25\%):} com a demanda total reduzida para $150{,}2$~MW, ocorre violação do limite superior de $1{,}05$~pu nas barras 7 ($1{,}056$~pu), 8 ($1{,}055$~pu) e 9 ($1{,}069$~pu). Trata-se do \textbf{efeito Ferranti}: sob baixo carregamento, a geração reativa das capacitâncias \emph{shunt} das LTs de $230$~kV supera a demanda reativa, elevando a tensão ao longo do anel e obrigando os geradores 1 e 2 a absorverem $55{,}0$ e $48{,}2$~Mvar, respectivamente. As perdas caem para $1{,}1$~MW. No patamar de 50\% ($208{,}5$~MW), as tensões normalizam-se entre $1{,}000$ e $1{,}037$~pu ($1{,}5$~MW de perdas).
+\item \textbf{Sobrecarga de 125\% ($383{,}2$~MW):} todas as cinco barras de carga (5 a 9) violam o limite de $0{,}95$~pu ($V_9 = 0{,}893$~pu), as perdas quase dobram em relação ao caso base ($9{,}7$~MW), o Trafo~1--3 entra em sobrecarga (\textbf{102,4\%}, \texttt{SUP}) e o Gerador~1 passa a despachar $293{,}0$~MW.
+\item \textbf{Pior cenário — sobrecarga simultânea de 150\% ($441{,}5$~MW):} todas as sete barras PQ (3 a 9) operam em subtensão severa, destacando-se a Barra~9 (\textbf{0,807~pu}), a Barra~7 ($0{,}837$~pu) e a Barra~8 ($0{,}861$~pu). Como as perdas ôhmicas crescem com o quadrado da corrente ($\Delta P \propto I^2$) e a queda de tensão exige correntes ainda maiores para suprir cargas de potência constante, as perdas totais saltam para \textbf{17,4~MW} ($+222\%$ frente ao caso base), concentradas nos corredores LT~3--8 ($6{,}39$~MW), LT~3--5 ($3{,}95$~MW), LT~5--7 ($2{,}49$~MW) e LT~8--9 ($2{,}41$~MW) (Fig.~\ref{fig:letra_d_resumo}a). Em termos térmicos, o \textbf{Trafo~1--3} atinge \textbf{133,6\%} ($400{,}9$~MVA) e a \textbf{LT~3--8} atinge \textbf{126,6\%} ($253{,}3$~MVA, superando tanto $C_n = 200$~MVA quanto $C_e = 220$~MVA), conforme a Fig.~\ref{fig:letra_d_resumo}b. Ademais, nessa solução sem bloqueio \texttt{QLIM}, o Gerador~1 fornece $358{,}9$~MW e $178{,}7$~Mvar e o Gerador~2 fornece $117{,}8$~Mvar, excedendo suas capacidades máximas e confirmando que o sistema exige reforços ativos e reativos para operar nesse patamar.
+\end{itemize}

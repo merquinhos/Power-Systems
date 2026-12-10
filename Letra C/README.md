@@ -13,8 +13,8 @@
 | `Diagrama_melhorado_STB9.pdf` | Diagrama unifilar completo do Caso Base exportado do ANAREDE com tensões e fluxos de $P$ (MW) e $Q$ (Mvar) em todas as linhas. |
 | `analisar_letra_c.py` | Script Python que lê `../STB9_BASE.PWF` e `../Letra B/RLIN_base.rel`, calcula a máxima potência transmissível ($P_{\text{máx,est}}$, modelo $\pi$ e limite prático angular), avalia o carregamento frente a $C_n$ e $C_e$, computa as perdas por circuito e gera figura e tabelas LaTeX. |
 | `figuras/fig_letra_c_estado_linhas.(pdf/png)` | Figura dupla para o artigo: (a) carregamento atual (%) frente aos limites normal ($C_n$) e emergência ($C_e$); (b) perdas ativas (MW e %) por LT. |
-| `tabela_letra_c.tex` | Tabelas prontas em LaTeX (IEEE) com capacidade máxima, carregamento, folga e perdas ativas/reativas de todos os circuitos. |
-| `texto_letra_c.tex` | Subseção completa em LaTeX pronta para colar no artigo (com equacionamento, avaliação normativa ONS/PRODIST/Adendo I e chamadas às figuras e tabelas). |
+| `tabela_letra_c_latex.tex` | Tabelas prontas em LaTeX (IEEE) com capacidade máxima, carregamento, folga e perdas ativas/reativas de todos os circuitos. |
+| `texto_letra_c_latex.tex` | Subseção completa em LaTeX pronta para colar no artigo (com equacionamento, avaliação normativa ONS/PRODIST/Adendo I e chamadas às figuras e tabelas). |
 | `saida_letra_c.txt` | Resumo tabular impresso pela execução de `analisar_letra_c.py`. |
 
 ---
@@ -27,7 +27,7 @@
 - [x] Figura, tabelas LaTeX e texto pronto para o artigo.
 
 ## 📌 O que falta
-* **Nada.** Item 100% finalizado (basta subir os PDFs e o conteúdo de `tabela_letra_c.tex` / `texto_letra_c.tex` no Overleaf).
+* **Nada.** Item 100% finalizado (basta subir os PDFs e o conteúdo de `tabela_letra_c_latex.tex` / `texto_letra_c_latex.tex` no Overleaf).
 
 ## ▶️ Como reproduzir
 ```powershell

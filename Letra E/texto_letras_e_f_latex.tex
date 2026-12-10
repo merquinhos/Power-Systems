@@ -4,7 +4,7 @@
 % Requer no preambulo: \usepackage{graphicx} e \usepackage{xcolor}
 % Figuras (PDF): Letra E/figuras/fig_letra_e_carregamento.pdf
 %                Letra F/figuras/fig_letra_f_perfil.pdf, fig_letra_f_patamares.pdf, fig_letra_f_pv.pdf
-% Tabelas: tabela_alternativas_letra_e.tex, tabela_letra_f.tex, tabela_letra_f_patamares.tex
+% Tabelas: tabela_alternativas_letra_e_latex.tex, tabela_letra_f_latex.tex, tabela_letra_f_patamares_latex.tex
 % =====================================================================
 
 \subsection{Estratégia de melhoria do perfil de tensão no pior cenário}
@@ -22,7 +22,7 @@ O diagnóstico aponta dois problemas distintos:
 
 O segundo problema já indica que nenhum reforço apenas da rede (linhas ou compensação reativa) pode resolver o cenário, pois nenhum deles reduz a potência que o Ger1 precisa gerar. Para confirmar, as alternativas sugeridas no enunciado foram simuladas no ANAREDE, cada uma isoladamente e em seguida combinadas, sempre com o método de Newton-Raphson e a opção QLIM. Os resultados estão na Tabela~\ref{tab:alternativas_e}.
 
-\input{tabela_alternativas_letra_e}
+\input{tabela_alternativas_letra_e_latex}
 
 \begin{itemize}
 \item \textbf{Compensação capacitiva} (bancos de 30, 20 e 30~Mvar nas barras 7, 8 e 9): o caso passa a convergir, mas a barra 9 permanece em 0,912~pu, o transformador 1--3 em 123,8\%, a LT 3--8 em 116,2\% e o Ger1 em 355,6~MW.
@@ -48,7 +48,7 @@ Cada medida isolada resolve apenas um dos dois problemas. A estratégia adotada 
 
 A Fig.~\ref{fig:perfil_f} e a Tabela~\ref{tab:antes_depois_f} comparam as tensões das nove barras no cenário de 150\%, antes e depois da estratégia. As maiores elevações ocorrem nas barras de carga mais distantes dos geradores: 18,6 pontos percentuais na barra 9, 14,6 na barra 7 e 12,6 na barra 8. Depois da estratégia, nenhuma barra viola a faixa de 0,95 a 1,05~pu. A condição ``antes'' é a do item (d), obtida sem limite de reativos e, portanto, otimista, pois com o limite o caso não tem solução.
 
-\input{tabela_letra_f}
+\input{tabela_letra_f_latex}
 
 \begin{figure}[!t]
 \centering
@@ -61,7 +61,7 @@ A estratégia também foi simulada em todos os patamares de carga do item (d), c
 
 Esta última medida é necessária porque, a 25\%, o sistema original já apresenta sobretensão (1,069~pu na barra 9): com as linhas pouco carregadas, a potência reativa gerada pelas capacitâncias \emph{shunt} das linhas supera a consumida, e o Ger2 precisa absorver 48,2~Mvar. Com a regra de operação, todas as barras ficam dentro da faixa de 0,95 a 1,05~pu em todos os patamares, o Ger1 permanece abaixo de 250~MW e as perdas diminuem ou se mantêm (de 9,7 para 3,4~MW em 125\%, por exemplo). Ou seja, a estratégia proposta para o pior cenário não prejudica a operação nos demais patamares, desde que os bancos sejam manobráveis e a GD seja despachável.
 
-\input{tabela_letra_f_patamares}
+\input{tabela_letra_f_patamares_latex}
 
 \begin{figure*}[!t]
 \centering

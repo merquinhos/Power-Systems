@@ -6,7 +6,7 @@ Entradas (ANAREDE, opcoes NEWT + QLIM):
   Curvas P-V (Fluxo de Potencia Continuado): casos_anarede/PV_antes.plt e PV_depois.plt
 
 Saidas: figuras/fig_letra_f_perfil, fig_letra_f_patamares, fig_letra_f_pv (.pdf e .png),
-        tabela_letra_f.tex, tabela_letra_f_patamares.tex, resumo_letra_f.txt
+        tabela_letra_f_latex.tex, tabela_letra_f_patamares_latex.tex, resumo_letra_f.txt
 Executar a partir da pasta "Letra F":  python resultados_letra_f.py
 """
 from pathlib import Path
@@ -137,7 +137,7 @@ $Q_{{G1}}$ no ponto de máximo carregamento (Mvar) & {vr(ia['q1_max'], 1)} & {vr
 \end{{tabular}}
 \end{{table}}
 """
-(AQUI / "tabela_letra_f.tex").write_text(tab, encoding="utf-8")
+(AQUI / "tabela_letra_f_latex.tex").write_text(tab, encoding="utf-8")
 
 def faixa(v):
     mn, mx = v[2:].min(), v.max()
@@ -161,7 +161,7 @@ Carga & Antes: $V_{\min}$ / $V_{\max}$ (pu) & Operação (GD; bancos; tensão do
 \end{tabular}}
 \end{table*}
 """
-(AQUI / "tabela_letra_f_patamares.tex").write_text(tabp, encoding="utf-8")
+(AQUI / "tabela_letra_f_patamares_latex.tex").write_text(tabp, encoding="utf-8")
 
 for k in sorted(ant):
     va, vd = V(ant[k]), V(dep[k])

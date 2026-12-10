@@ -24,12 +24,12 @@
 | :--- | :--- |
 | `casos_anarede/F1..F4_*.PWF` e `.rel` | Patamares 25, 50, 100 e 125% com a estratégia (o de 150% está na Letra E) |
 | `casos_anarede/PV_antes.*`, `PV_depois.*` | Fluxo de Potência Continuado: relatório (`.rel`) e pontos da curva (`.plt`) |
-| `tabela_letra_f.tex` | Tensões antes/depois a 150% e indicadores de estabilidade |
-| `tabela_letra_f_patamares.tex` | Vmín/Vmáx por patamar, operação e perdas |
+| `tabela_letra_f_latex.tex` | Tensões antes/depois a 150% e indicadores de estabilidade (LaTeX) |
+| `tabela_letra_f_patamares_latex.tex` | Vmín/Vmáx por patamar, operação e perdas (LaTeX) |
 | `figuras/fig_letra_f_perfil`, `fig_letra_f_patamares`, `fig_letra_f_pv` | Figuras do artigo |
 | `resultados_letra_f.py` | Gera tabelas e figuras a partir dos `.rel` e `.plt` (não calcula fluxo) |
 
-O texto do artigo está em `../Letra E/texto_letras_e_f.tex`.
+O texto do artigo está em `../Letra E/texto_letras_e_f_latex.tex`.
 
 ## ▶️ Como regenerar
 ```powershell

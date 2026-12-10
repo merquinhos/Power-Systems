@@ -310,7 +310,7 @@ def main() -> None:
     # Corrigir virgula apenas nos campos numericos sem afetar tags LaTeX (ex: \textwidth, 0.99)
     tex_raw = gerar_tabelas_latex(tabela, rel)
     # Substituicao segura: no script acima ja vamos formatar numeros direto para nao tocar em \begin{...}
-    (PASTA_C / "tabela_letra_c.tex").write_text(
+    (PASTA_C / "tabela_letra_c_latex.tex").write_text(
         tex_raw.replace("\\begin{table*}[!t]", "\\begin{table*}[!t]").replace("0,9\\columnwidth", "0.9\\columnwidth"),
         encoding="utf-8",
     )
