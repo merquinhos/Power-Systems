@@ -1,0 +1,72 @@
+% =====================================================================
+% Letra (h) - Pesquisa detalhada sobre dispositivos FACTS e equipamentos
+% instalados em subestacao
+% Requer no preambulo: \usepackage{graphicx}
+% Figuras (PDF): fig_letra_h_topologias_facts.pdf,
+%                fig_letra_h_subestacao_equipamentos.pdf
+% Tabela: \input{tabela_letra_h_latex}
+% Referencias: referencias_letra_h_latex.bib
+% =====================================================================
+
+\subsection{Aplicação prática de dispositivos FACTS e equipamentos de subestação}
+\label{sec:letra_h}
+
+Os sistemas \textbf{FACTS} (\emph{Flexible AC Transmission Systems}) consistem em equipamentos baseados em eletrônica de potência de alta tensão instalados em linhas de transmissão (LTs) e subestações para ampliar a controlabilidade e a capacidade de transferência das redes CA em regime permanente e transitório~\cite{hingorani1999understanding}. Na transmissão CA convencional, o fluxo de potência ativa entre duas barras obedece à relação:
+\begin{equation}
+P_{km} \approx \frac{V_k \, V_m}{X_{km}} \sin(\theta_k - \theta_m),
+\label{eq:fluxo_facts}
+\end{equation}
+de modo que a distribuição de fluxos em malhas é ditada passivamente pelas impedâncias das linhas e sujeita a manobras mecânicas lentas de bancos de capacitores, reatores e comutadores sob carga (LTC). Os dispositivos FACTS permitem atuar eletronicamente, em escala de milissegundos, sobre a magnitude de tensão ($V$), a reatância equivalente ($X_{km}$) e o ângulo de transmissão ($\delta = \theta_k - \theta_m$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_letra_h_topologias_facts.pdf}
+\caption{Principais topologias de dispositivos FACTS: (a)~SVC e (b)~STATCOM (compensação \emph{shunt}); (c)~TCSC (compensação série); e (d)~UPFC (topologia híbrida).}
+\label{fig:topologias_facts_h}
+\end{figure*}
+
+\subsubsection{Classificação e aplicação prática em LTs e subestações}
+De acordo com a forma de conexão à rede (Fig.~\ref{fig:topologias_facts_h} e Tabela~\ref{tab:comparativo_facts_h}), os dispositivos FACTS dividem-se em três famílias principais:
+
+\begin{itemize}
+\item \textbf{Compensadores em derivação (\emph{Shunt}) — SVC e STATCOM:} conectados ao barramento da subestação por meio de transformadores de acoplamento, injetam ou absorvem potência reativa de forma contínua e rápida. O \textbf{SVC} (\emph{Static Var Compensator}) combina reatores controlados a tiristores (TCR) e bancos de capacitores chaveados a tiristores (TSC), sendo empregado para conter afundamentos de tensão em ponta de carga e sobretensões por efeito Ferranti em carga leve. O \textbf{STATCOM} (\emph{Static Synchronous Compensator}) substitui os bancos passivos por um conversor fonte de tensão (VSC, hoje predominantemente na topologia modular multinível \textbf{MMC} baseada em IGBTs) acoplado a um barramento CC~\cite{hingorani1999understanding}. Sua grande vantagem prática é fornecer corrente reativa nominal mesmo sob severas quedas de tensão na barra, enquanto bancos de capacitores e SVCs perdem capacidade proporcionalmente a $V^2$. No contexto do STB-9 (Letras~D e~E), um SVC ou STATCOM na Barra~9 corrigiria automaticamente tanto a sobretensão de $1{,}069$~pu (carga de 25\%) quanto a queda de tensão acentuada sob carga pesada, além de ampliar a margem de estabilidade de tensão.
+
+\item \textbf{Compensadores série — TCSC e SSSC:} inseridos diretamente em série com a LT para alterar sua reatância efetiva ($X_{km}$) ou injetar uma tensão série em quadratura controlada. O \textbf{TCSC} (\emph{Thyristor-Controlled Series Capacitor}) associa um banco de capacitores série em paralelo a um ramo TCR; ajustando o ângulo de disparo dos tiristores, modula-se a compensação série para elevar o limite de transferência de potência, equalizar carregamentos entre circuitos paralelos e amortecer oscilações eletromecânicas por meio de controladores POD (\emph{Power Oscillation Damping}). No Brasil, um marco histórico dessa tecnologia no Sistema Interligado Nacional (SIN) é a \textbf{Interligação Norte--Sul em 500~kV} (entre as subestações Imperatriz/MA e Serra da Mesa/GO), na qual dois TCSCs foram instalados para amortecer modos de oscilação inter-área de baixa frequência ($\sim 0{,}2$~Hz)~\cite{cepel_tcsc,ons_submodulo}. O \textbf{SSSC} cumpre função análoga com conversor VSC, podendo controlar diretamente o fluxo ativo independente do ângulo entre as barras. No STB-9, um compensador série ou defasador poderia aliviar o corredor congestionado LT~3--8 ($126{,}6\%$ em 150\%) redirecionando parte do fluxo para caminhos com folga térmica.
+
+\item \textbf{Dispositivos híbridos e defasadores — UPFC e TCPAR:} o \textbf{UPFC} (\emph{Unified Power Flow Controller}) integra um STATCOM e um SSSC compartilhando o mesmo barramento CC, permitindo controlar simultaneamente $V$, $P$ e $Q$ e transferir potência ativa do ramo \emph{shunt} para o ramo série. Já o transformador defasador controlado a tiristores (\textbf{TCPAR}) ajusta eletronicamente a defasagem angular $\delta$ para gerenciar fluxos em malhas interligadas.
+\end{itemize}
+
+\input{tabela_letra_h_latex}
+
+\subsubsection{Equipamentos instalados em subestação para sistemas FACTS}
+A implantação prática de um dispositivo FACTS requer um conjunto coordenado de ativos distribuídos em três ambientes físicos da subestação, conforme ilustrado na Fig.~\ref{fig:subestacao_facts_h}:
+
+\begin{enumerate}
+\item \textbf{Pátio de Alta Tensão (230~kV / 500~kV, ao ar livre):}
+\begin{itemize}
+\item \emph{Equipamentos de manobra, medição e proteção:} chaves seccionadoras de isolamento, disjuntores de manobra e de \emph{bypass} rápido, transformadores de corrente (TCs) e de potencial (TPs) para medição e proteção, e para-raios de óxido de zinco (ZnO/MOV) contra surtos de manobra e atmosféricos.
+\item \emph{Transformadores de acoplamento:} transformadores elevadores/abaixadores que conectam o barramento de 230/500~kV ao nível de média tensão das válvulas de potência (tipicamente 15 a 35~kV em SVCs e STATCOMs), ou transformadores série com enrolamento isolado para a tensão da LT no SSSC/UPFC.
+\item \emph{Bancos reativos e filtros de harmônicos:} reatores de potência com núcleo de ar (para ramos TCR e limitação de $di/dt$), bancos de capacitores de potência (TSC/série) e \textbf{filtros passivos sintonizados} (tipicamente para 3ª, 5ª, 7ª, 11ª e 13ª ordens) indispensáveis em instalações a tiristores para atender aos limites de distorção harmônica do ONS~\cite{ons_submodulo}.
+\item \emph{Plataforma isolada (bay série de TCSC):} estrutura metálica energizada no potencial da linha (230 ou 500~kV), sustentada por colunas de isoladores pedestal e equipada com varistores MOV e centelhadores/\emph{bypass} para proteção do banco série durante curtos-circuitos na LT.
+\end{itemize}
+
+\item \textbf{Sala de Válvulas / Eletrocentro (ambiente climatizado):}
+\begin{itemize}
+\item \emph{Válvulas de potência:} torres modulares com tiristores ligados em série/antiparalelo (SVC/TCSC) ou submódulos conversores VSC/MMC com IGBTs de alta potência (STATCOM/UPFC), dotados de circuitos \emph{snubber} e divisores de tensão.
+\item \emph{Barramento CC:} banco de capacitores de corrente contínua para sustentação da tensão $V_{\text{dc}}$ nos conversores VSC.
+\item \emph{Sistema de arrefecimento:} circuito fechado de água deionizada (isolante elétrico) com bombas redundantes e trocadores de calor externos água--ar ou água--glicol para dissipação térmica das perdas de condução e chaveamento dos semicondutores.
+\end{itemize}
+
+\item \textbf{Sala de Controle, Proteção e Telecomunicação:}
+\begin{itemize}
+\item \emph{Interface por fibra óptica:} enlace óptico responsável por transmitir os pulsos de disparo dos controladores até as válvulas em alta tensão, assegurando isolação galvânica e imunidade a interferência eletromagnética.
+\item \emph{Painéis de controle em tempo real e proteção:} processadores digitais (DSP/FPGA) que executam as malhas de regulação de tensão, corrente, fluxo e amortecimento (POD), além de relés numéricos dedicados e supervisão de falha em semicondutores, integrados ao sistema SCADA/EMS e a sincrofasores (PMUs) sob coordenação operativa do ONS.
+\end{itemize}
+\end{enumerate}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_letra_h_subestacao_equipamentos.pdf}
+\caption{Arquitetura física e distribuição dos principais equipamentos instalados em uma subestação para operação de dispositivos FACTS.}
+\label{fig:subestacao_facts_h}
+\end{figure*}

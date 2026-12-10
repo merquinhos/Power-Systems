@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\caption{Comparativo dos principais dispositivos FACTS: tecnologia, variáveis controladas, equipamentos de subestação e aplicações práticas.}
+\label{tab:comparativo_facts_h}
+\scriptsize
+\begin{tabular}{p{1.5cm} c p{2.2cm} p{2.5cm} p{3.8cm} p{3.8cm}}
+\hline
+\textbf{Dispositivo} & \textbf{Conexão} & \textbf{Eletrônica} & \textbf{Variáveis Controladas} & \textbf{Equipamentos na Subestação} & \textbf{Aplicação Prática em LT / Subestação} \\
+\hline
+\textbf{SVC} & \textit{Shunt} & Tiristores (TCR / TSC) & Tensão nodal ($V$) e potência reativa ($Q$) & Trafo de acoplamento, reatores a núcleo de ar, bancos de capacitores, filtros harmônicos, válvulas a tiristores, arrefecimento & Regulação rápida de tensão em subestações de 230/500~kV; mitigação de afundamentos e sobretensões Ferranti. \\
+\hline
+\textbf{STATCOM} & \textit{Shunt} & VSC / MMC (IGBTs) & Tensão nodal ($V$) e potência reativa ($Q$) & Trafo de acoplamento, módulos conversores IGBT/MMC, banco de capacitores CC, reatores de interface, fibra óptica & Suporte dinâmico de tensão sob faltas (corrente reativa independente de $V^2$); alta estabilidade em áreas com baixa inércia. \\
+\hline
+\textbf{TCSC} & Série & Tiristores (C + TCR) & Impedância série ($X_{\text{LT}}$) e fluxo ativo ($P$) & Plataforma isolada sobre pedestal AT, bancos de capacitores série, reator/tiristores TCR, MOV e disjuntor de \textit{bypass} & Redução de impedância efetiva, redistribuição de fluxo em LTs paralelas e amortecimento de oscilações inter-áreas (ex.: Interligação Norte--Sul 500~kV). \\
+\hline
+\textbf{SSSC} & Série & VSC / MMC (IGBTs) & Tensão série injetada e fluxo ativo ($P$) & Transformador série, conversor VSC, banco CC, proteção contra sobretensão e chave de \textit{bypass} & Controle direto de fluxo ativo em corredores congestionados sem necessidade de grandes bancos série passivos. \\
+\hline
+\textbf{TCPAR / PST} & Série / \textit{Shunt} & Tiristores + Trafo & Ângulo de fase ($\delta$) e fluxo ativo ($P$) & Transformador excitador \textit{shunt}, transformador série defasador, comutador estático a tiristores & Controle bidirecional de potência ativa entre áreas interligadas e alívio de linhas em sobrecarga em malhas. \\
+\hline
+\textbf{UPFC} & Híbrido (Série + \textit{Shunt}) & Dois VSCs com elo CC comum & $V$, $P$ e $Q$ simultaneamente & Trafo \textit{shunt} + trafo série, dois conversores VSC acoplados pelo mesmo barramento CC, proteção e controle integrado & Controle completo de tensão e roteamento independente de fluxos $P$ e $Q$ em subestações críticas de interligação. \\
+\hline
+\end{tabular}
+\end{table*}
