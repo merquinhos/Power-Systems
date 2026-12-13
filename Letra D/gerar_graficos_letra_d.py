@@ -259,6 +259,7 @@ def salvar_tabela_latex(todos_dados: dict[str, dict[int, dict]]) -> None:
         "\\caption{Resumo operativo dos cenários de variação de carga nas barras 7, 8 e 9 (ANAREDE).}",
         "\\label{tab:resumo_letra_d}",
         "\\scriptsize",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{l c r c c c r r c}",
         "\\hline",
         "\\textbf{Cenário} & \\textbf{Patamar} & \\textbf{Carga (MW)} & \\textbf{$V_{\\min}$ (pu)} & \\textbf{$V_{\\max}$ (pu)} & \\textbf{Perda $P$ (MW)} & \\textbf{$P_{g1}$ (MW)} & \\textbf{Maior Carreg.} & \\textbf{Violações} \\\\",
@@ -298,7 +299,7 @@ def salvar_tabela_latex(todos_dados: dict[str, dict[int, dict]]) -> None:
             )
         linhas_tex.append("\\hline")
 
-    linhas_tex += ["\\end{tabular}", "\\end{table*}"]
+    linhas_tex += ["\\end{tabular}}", "\\end{table*}"]
     out = Path(__file__).resolve().parent / "tabela_letra_d_latex.tex"
     out.write_text("\n".join(linhas_tex) + "\n", encoding="utf-8")
 
