@@ -6,9 +6,9 @@ escreveu, para montar tabelas e figuras do artigo.
 import re
 from pathlib import Path
 
-_BARRA = re.compile(r"^\s+(\d+)\s+Bar-\d+(?:\s+\S+)?\s+(\d)\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)"
+_BARRA = re.compile(r"^\s+(\d+)\s+Bar-\d+(?:\s+\S+)?\s+(-?\d)\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)"
                     r"\s+-?[\d.]+\s+-?[\d.]+\s+(-?[\d.]+)\s+(-?[\d.]+)\s+-?[\d.]+\s+-?[\d.]+\s+(-?[\d.]+)")
-_CAB_BARRA = re.compile(r"^\s+(\d+)\s+\d+\s+\d\s+[\d.]+\s")
+_CAB_BARRA = re.compile(r"^\s+(\d+)\s+\d+\s+-?\d\s+[\d.]+\s")
 _CIRC = re.compile(r"^\s+[\d.]+\s+[\d.]+\s+[\d.]+\s+(?:\w+\s+)?([\d.]+)%\s+(\d+)\s+Bar-\S+(?:\s\S+)?\s+(\d)\s+"
                    r"(-?[\d.]+)\s+(-?[\d.]+)\s+([\d.]+)(.*)$")
 

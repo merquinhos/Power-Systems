@@ -1,0 +1,13 @@
+=== RESUMO LETRA G (ANAREDE NEWT + QLIM) ===
+--- Etapa 1: Alocacao 125% (50 MW / +-40 Mvar) ---
+Sem BESS : Vmin=0.893 (B9) | V9=0.893 | Pg1=293.0 | T1-3=102.4% | LT3-8=94.8% | Perdas=9.7 MW
+BESS B7  : Vmin=0.957 (B9) | V9=0.957 | Pg1=238.8 | Qbess=40.0 | T1-3=80.4% | LT3-8=75.7% | Perdas=5.6 MW
+BESS B8  : Vmin=0.941 (B9) | V9=0.941 | Pg1=240.1 | Qbess=40.0 | T1-3=80.7% | LT3-8=69.3% | Perdas=6.9 MW
+BESS B9  : Vmin=0.973 (B7) | V9=0.991 | Pg1=238.3 | Qbess=40.0 | T1-3=80.0% | LT3-8=72.4% | Perdas=5.1 MW
+--- Etapa 2: Ciclo Diario na Barra 9 (100 MW / +-75 Mvar) ---
+25% Sem  : Vmin=1.000 Vmax=1.069 (B9) | Pg1=51.3 Qg1=-55.0 Qg2=-48.2 | T1-3=25.1% LT3-8=21.2% | Perdas=1.1 MW
+25% BESS : Vmin=1.000 Vmax=1.025 (B8) | Pg1=91.7 Qg1=-26.7 Qg2=-19.4 Qbess=-41.5 | T1-3=31.8% LT3-8=23.4% | Perdas=1.5 MW
+100% Sem : Vmin=0.952 Vmax=1.000 | Pg1=230.4 Qg1=35.6 Qg2=24.6 | T1-3=77.7% LT3-8=69.3% | Perdas=5.4 MW
+100% BESS: Vmin=0.980 Vmax=1.000 | Pg1=230.2 Qg1=18.7 Qg2=8.2 Qbess=24.3 | T1-3=77.0% LT3-8=68.5% | Perdas=5.2 MW
+150% Sem*: Vmin=0.807 Vmax=1.000 | Pg1=358.9 Qg1=178.7 Qg2=117.8 | T1-3=133.6% LT3-8=126.6% | Perdas=17.4 MW
+150% BESS: Vmin=0.970 Vmax=1.000 | Pg1=246.8 Qg1=34.9 Qg2=18.3 Qbess=61.9 | T1-3=83.1% LT3-8=76.4% | Perdas=5.3 MW

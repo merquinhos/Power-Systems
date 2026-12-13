@@ -21,9 +21,9 @@ Repositório da equipe (**UFCG / CEEI / DEE — Sistemas Elétricos 2026.2**) co
 | [`Letra D/`](./Letra%20D/) | **(d)** | ✅ **Concluído** | Todos os **16 `.PWF` + 16 `.rel`** em `cenarios/`, `gerar_graficos_letra_d.py`, 5 figuras em `figuras/`, `tabela_letra_d_latex.tex` e `texto_letra_d_latex.tex`. |
 | [`Letra E/`](./Letra%20E/) | **(e)** | ✅ **Concluído** | Simulações `E1`..`E4` e `STB9_ALL150_MITIGADO.PWF` (GD 100 MW B9 + bancos 30/20/30 Mvar) no ANAREDE + `tabela_alternativas_letra_e_latex.tex` e `texto_letras_e_f_latex.tex`. |
 | [`Letra F/`](./Letra%20F/) | **(f)** | ✅ **Concluído** | Comparativo Antes × Depois (`F1`..`F4` no ANAREDE de 25% a 125%), curvas $P$--$V$, `tabela_letra_f_latex.tex` e `tabela_letra_f_patamares_latex.tex`. |
-| [`Letra G/`](./Letra%20G/) | **(g)** | ⏳ **A Fazer** | Propor instalação de **BESS** no STB-9 e analisar impactos/benefícios na rede. |
+| [`Letra G/`](./Letra%20G/) | **(g)** | ✅ **Concluído** | Proposta de BESS (**100 MW / $\pm 75$ Mvar / 400 MWh** na Barra 9): 6 simulações no ANAREDE (`G1`–`G6` com `QLIM`), 2 figuras, 2 tabelas e `texto_letra_g_latex.tex`. |
 | [`Letra H/`](./Letra%20H/) | **(h)** | ✅ **Concluído** | Pesquisa sobre **FACTS** e equipamentos de subestação (`texto_letra_h_latex.tex`, `tabela_letra_h_latex.tex`, `referencias_letra_h_latex.bib` e 2 figuras esquemáticas). |
-| *Artigo LaTeX (Overleaf)* | Final | ⏳ **A Fazer** | Juntar os `*_latex.tex` já prontos com Introdução, Teoria (Gauss-Seidel/Newton-Raphson), Letra G, Conclusões, Referências e Anexos. |
+| *Artigo LaTeX (Overleaf)* | Final | ⏳ **A Fazer** | Juntar os `*_latex.tex` de `(a)` a `(h)` já prontos com Introdução, Metodologia, Conclusões, Referências e Anexos. |
 
 *(Cada pasta `Letra A` até `Letra H` possui seu próprio `README.md` detalhando cada arquivo, o que já está pronto e o que falta fazer.)*
 
@@ -39,6 +39,7 @@ Repositório da equipe (**UFCG / CEEI / DEE — Sistemas Elétricos 2026.2**) co
 | `Letra D` | `texto_letra_d_latex.tex`, `tabela_letra_d_latex.tex` |
 | `Letra E` | `texto_letras_e_f_latex.tex`, `tabela_alternativas_letra_e_latex.tex` |
 | `Letra F` | `tabela_letra_f_latex.tex`, `tabela_letra_f_patamares_latex.tex` |
+| `Letra G` | `texto_letra_g_latex.tex`, `tabela_letra_g_alocacao_latex.tex`, `tabela_letra_g_operacao_latex.tex` |
 | `Letra H` | `texto_letra_h_latex.tex`, `tabela_letra_h_latex.tex`, `referencias_letra_h_latex.bib` |
 
 ---
@@ -53,4 +54,5 @@ cd "Letra C"; python analisar_letra_c.py; cd ..
 cd "Letra D"; python gerar_graficos_letra_d.py; cd ..
 cd "Letra E"; python resultados_letra_e.py; cd ..
 cd "Letra F"; python resultados_letra_f.py; cd ..
+cd "Letra G"; python resultados_letra_g.py; cd ..
 ```

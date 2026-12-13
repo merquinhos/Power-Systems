@@ -1,0 +1,55 @@
+% =====================================================================
+% Letra (g) - Proposta de BESS no STB-9 e analise de impactos/beneficios
+% Todos os valores foram obtidos no ANAREDE (Newton-Raphson, opcao QLIM).
+% Requer no preambulo: \usepackage{graphicx}
+% Figuras (PDF): fig_letra_g_alocacao.pdf, fig_letra_g_ciclo_diario.pdf
+% Tabelas: tabela_letra_g_alocacao_latex.tex, tabela_letra_g_operacao_latex.tex
+% =====================================================================
+
+\subsection{Proposta de instalação de BESS e análise de impactos no STB-9}
+\label{sec:letra_g}
+
+Diferentemente de bancos de capacitores (que atuam apenas com potência reativa fixa proporcional a $V^2$) ou de uma unidade de geração distribuída convencional com fator de potência unitário, um \textbf{Sistema de Armazenamento de Energia em Baterias (BESS)} conectado por inversor fonte de tensão (VSC) de quatro quadrantes permite controlar de forma independente e contínua as potências ativa ($P$) e reativa ($Q$) nos dois sentidos. Como diagnosticado nos itens~(d) a~(f), o STB-9 sofre simultaneamente de \emph{sobretensão por efeito Ferranti} em carga leve (25\%) e de \emph{colapso de tensão e sobrecarga do Ger1 e do corredor 1--3--8} em ponta pesada (125\% e 150\%), configurando um cenário ideal para a aplicação de armazenamento despachável.
+
+\subsubsection{Dimensionamento e alocação ótima na rede}
+Para definir o ponto ótimo de conexão sem superdimensionar o equipamento, realizou-se no ANAREDE (método de Newton-Raphson com \texttt{QLIM} ativo) um teste de sensibilidade locacional no patamar de sobrecarga de 125\% (\texttt{ALL\_125}), avaliando um BESS de \textbf{50~MW / $\pm$40~Mvar} conectado individualmente às três barras de maior carregamento da sub-rede sul/sudeste: Barras~7, 8 e~9 (cenários \texttt{G1}, \texttt{G2} e \texttt{G3}). Os resultados estão resumidos na Fig.~\ref{fig:alocacao_bess_g} e na Tabela~\ref{tab:alocacao_bess_g}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_g_alocacao.pdf}
+\caption{Comparação locacional do BESS (50~MW / $\pm$40~Mvar) no cenário de sobrecarga de 125\% (ANAREDE, \texttt{QLIM}): (a)~perfil de tensão nas nove barras e (b)~perdas ativas totais e menor tensão da rede ($V_{\min}$).}
+\label{fig:alocacao_bess_g}
+\end{figure*}
+
+\input{tabela_letra_g_alocacao_latex}
+
+Embora os três pontos reduzam o despacho do Ger1 para cerca de 238--240~MW e retirem o transformador~1--3 da sobrecarga (de 102{,}4\% para $\sim$80\%), o impacto sobre as tensões difere sensivelmente:
+\begin{itemize}
+\item \textbf{BESS na Barra~8 (\texttt{G2}):} a Barra~9 permanece em 0{,}941~pu e a Barra~7 em 0{,}948~pu, mantendo violações de subtensão nas duas extremidades do sistema e resultando nas maiores perdas entre os três casos (6{,}9~MW).
+\item \textbf{BESS na Barra~7 (\texttt{G1}):} elimina as violações ($V_{\min} = 0{,}957$~pu na Barra~9), porém deixa a Barra~9 próxima ao limite inferior de 0{,}95~pu e apresenta perdas de 5{,}6~MW.
+\item \textbf{BESS na Barra~9 (\texttt{G3}, escolha ótima):} eleva a própria Barra~9 para 0{,}991~pu, garante a maior tensão mínima de toda a rede ($V_7 = 0{,}973$~pu), exige o menor despacho do Ger1 (238{,}3~MW), o menor carregamento do transformador~1--3 (80{,}0\%) e reduz as perdas totais de 9{,}7 para \textbf{5{,}1~MW} (queda de 47{,}4\%).
+\end{itemize}
+
+Com a Barra~9 (230~kV) confirmada como localização ótima --- por situar-se no extremo elétrico mais distante dos geradores e concentrar as piores quedas de tensão ---, propõe-se um BESS em escala de transmissão (\emph{utility-scale}, tecnologia LFP) com potência nominal de \textbf{100~MW / $\pm$75~Mvar} (inversor VSC de $\approx 125$~MVA acoplado via transformador elevador dedicado) e capacidade energética de \textbf{400~MWh} (autonomia de 4~horas à potência plena, adequada para cobrir o patamar de ponta diária e recarregar na madrugada). O dimensionamento ativo de 100~MW decorre diretamente da folga necessária para manter $P_{g1} \le 250$~MW no cenário extremo de 150\%, enquanto os $\pm$75~Mvar substituem integralmente os bancos de capacitores externos com controle contínuo de tensão.
+
+\subsubsection{Análise do ciclo diário e impactos/benefícios no sistema}
+A operação completa do BESS definitivo na Barra~9 foi simulada no ANAREDE (\texttt{NEWT} + \texttt{QLIM}) ao longo de três patamares representativos do ciclo diário (cenários \texttt{G4}, \texttt{G5} e \texttt{G6}), comparados às respectivas condições sem armazenamento na Fig.~\ref{fig:ciclo_bess_g} e na Tabela~\ref{tab:operacao_bess_g}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_letra_g_ciclo_diario.pdf}
+\caption{Operação do BESS na Barra~9 (100~MW / $\pm$75~Mvar) ao longo dos patamares de carga leve (25\%), base (100\%) e ponta (150\%): (a)~perfil de tensão nas nove barras e (b)~despacho ativo do Ger1 frente ao limite de 250~MW.}
+\label{fig:ciclo_bess_g}
+\end{figure*}
+
+\input{tabela_letra_g_operacao_latex}
+
+Os resultados evidenciam cinco benefícios técnicos e operativos diretos da instalação do BESS no STB-9:
+
+\begin{enumerate}
+\item \textbf{Supressão de sobretensão por efeito Ferranti em carga leve (25\%, \texttt{G5}):} sem o BESS, o excesso de potência reativa capacitiva das LTs eleva a Barra~9 para 1{,}069~pu (acima do teto de 1{,}05~pu) e força o Ger1 e o Ger2 a absorverem 55{,}0 e 48{,}2~Mvar, respectivamente. Programando o BESS para recarregar 40{,}0~MW na madrugada e regular a Barra~9 em 1{,}000~pu (absorvendo 41{,}5~Mvar), a tensão máxima da rede cai para \textbf{1{,}025~pu} (Barra~8), reduzindo pela metade o esforço indutivo dos geradores síncronos ($Q_{g1} = -26{,}7$~Mvar e $Q_{g2} = -19{,}4$~Mvar), com acréscimo marginal de apenas 0{,}4~MW nas perdas (de 1{,}1 para 1{,}5~MW).
+\item \textbf{Regulação contínua de tensão em regime base (100\%, \texttt{G4}):} operando em \emph{standby} ativo ($P_{\text{BESS}} = 0$~MW) e regulando $V_9 = 0{,}990$~pu por meio da injeção de $+24{,}3$~Mvar pelo inversor, o BESS elimina a operação limítrofe da Barra~9 no caso base (0{,}952~pu $\rightarrow$ 0{,}990~pu; $V_{\min}$ sobe para 0{,}980~pu na Barra~5) e reduz as perdas de 5{,}4 para 5{,}2~MW sem consumo da bateria.
+\item \textbf{Atendimento ao pico extremo e \emph{peak shaving} (150\%, \texttt{G6}):} sem armazenamento, o patamar de 150\% não possui solução convergente com limites de reativos (e, mesmo sem \texttt{QLIM}, impõe $V_9 = 0{,}807$~pu, $P_{g1} = 358{,}9$~MW e sobrecargas severas). Com o BESS descarregando 100{,}0~MW e fornecendo $+61{,}9$~Mvar (com folga dentro do limite de $\pm$75~Mvar), o caso converge suavemente com todas as barras entre \textbf{0{,}970 e 1{,}000~pu}, enquadrando o Ger1 em \textbf{246{,}8~MW} ($\le 250$~MW).
+\item \textbf{Alívio térmico de ativos e postergação de investimentos:} na ponta de 150\%, a injeção local na Barra~9 reduz o carregamento do transformador~1--3 de 133{,}6\% para \textbf{83{,}1\%} e o da LT~3--8 de 126{,}6\% para \textbf{76{,}4\%}, evitando a troca do transformador elevador e adiando a construção de novas linhas de transmissão.
+\item \textbf{Redução expressiva de perdas ativas:} por suprir parte expressiva da carga diretamente no centro de consumo e elevar o perfil de tensão, as perdas totais na ponta caem de 17{,}4 para \textbf{5{,}3~MW} (\textbf{redução de 69{,}5\%}), mantendo eficiência comparável à solução combinada de GD + bancos de capacitores da letra~(e), porém com um único ativo integrado, bidirecional e sem chaveamento discreto de capacitores.
+\end{enumerate}
