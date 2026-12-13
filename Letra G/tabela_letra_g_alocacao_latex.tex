@@ -2,6 +2,7 @@
 \centering
 \caption{Análise de sensibilidade locacional para alocação do BESS (50~MW / $\pm$40~Mvar) no cenário de sobrecarga de 125\%, obtida no ANAREDE (Newton-Raphson com QLIM).}
 \label{tab:alocacao_bess_g}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \hline
 Cenário (125\%) & $P_{\text{BESS}}$ / $Q_{\text{BESS}}$ & $V_{\min}$ (pu) [Barra] & $V_9$ (pu) & $P_{g1}$ (MW) & Trafo 1--3 (\%) & LT 3--8 (\%) & Perdas (MW) \\
@@ -12,5 +13,5 @@ BESS na Barra 8 (G2) & 50{,}0 / 40{,}0 & 0{,}941 [B9] & 0{,}941 & 240{,}1 & 80{,
 \textbf{BESS na Barra 9 (G3)} & 50{,}0 / 40{,}0 & \textbf{0{,}973 [B7]} & \textbf{0{,}991} & \textbf{238{,}3} & \textbf{80{,}0} & \textbf{72{,}4} & \textbf{5{,}1} \\
 \hline
 \multicolumn{8}{p{0.92\textwidth}}{\footnotesize $^{*}$Caso de referência \texttt{ALL\_125} da letra (d), em que o Ger1 ultrapassa sua capacidade ativa nominal (250~MW) e o trafo 1--3 opera acima de 100\%. Nos cenários G1--G3, o inversor atinge o teto reativo de +40~Mvar sob QLIM.}\\ 
-\end{tabular}
+\end{tabular}}
 \end{table*}

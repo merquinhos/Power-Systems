@@ -251,6 +251,7 @@ tex1 = [
     r"\centering",
     r"\caption{Análise de sensibilidade locacional para alocação do BESS (50~MW / $\pm$40~Mvar) no cenário de sobrecarga de 125\%, obtida no ANAREDE (Newton-Raphson com QLIM).}",
     r"\label{tab:alocacao_bess_g}",
+    r"\resizebox{\textwidth}{!}{%",
     r"\begin{tabular}{lccccccc}",
     r"\hline",
     r"Cenário (125\%) & $P_{\text{BESS}}$ / $Q_{\text{BESS}}$ & $V_{\min}$ (pu) [Barra] & $V_9$ (pu) & $P_{g1}$ (MW) & Trafo 1--3 (\%) & LT 3--8 (\%) & Perdas (MW) \\",
@@ -273,7 +274,7 @@ for nome, m, pb, qb in linhas_t1:
 tex1 += [
     r"\hline",
     r"\multicolumn{8}{p{0.92\textwidth}}{\footnotesize $^{*}$Caso de referência \texttt{ALL\_125} da letra (d), em que o Ger1 ultrapassa sua capacidade ativa nominal (250~MW) e o trafo 1--3 opera acima de 100\%. Nos cenários G1--G3, o inversor atinge o teto reativo de +40~Mvar sob QLIM.}\\ ",
-    r"\end{tabular}",
+    r"\end{tabular}}",
     r"\end{table*}",
 ]
 (AQUI / "tabela_letra_g_alocacao_latex.tex").write_text("\n".join(tex1) + "\n", encoding="utf-8")
@@ -294,6 +295,7 @@ tex2 = [
     r"\centering",
     r"\caption{Desempenho operacional do sistema com o BESS definitivo na Barra~9 (100~MW / $\pm$75~Mvar / 400~MWh) ao longo do ciclo diário de carga, segundo os relatórios do ANAREDE (opção QLIM).}",
     r"\label{tab:operacao_bess_g}",
+    r"\resizebox{\textwidth}{!}{%",
     r"\begin{tabular}{llccccccc}",
     r"\hline",
     r"Patamar & Condição / Modo & $P_{\text{BESS}}$ / $Q_{\text{BESS}}$ & $V_{\min}$ (pu) & $V_{\max}$ (pu) & $P_{g1}$ (MW) & Trafo 1--3 (\%) & LT 3--8 (\%) & Perdas (MW) \\",
@@ -309,7 +311,7 @@ for i, (pat, cond, pq, m) in enumerate(linhas_t2):
 tex2 += [
     r"\hline",
     r"\multicolumn{9}{p{0.94\textwidth}}{\footnotesize $^{*}$Resultado do item (d) obtido sem QLIM (com QLIM o caso não converge, pois ultrapassa o ponto de máximo carregamento). Valores positivos de $P_{\text{BESS}}$/$Q_{\text{BESS}}$ indicam injeção na rede; valores negativos indicam absorção (recarga ativa / compensação indutiva).}\\ ",
-    r"\end{tabular}",
+    r"\end{tabular}}",
     r"\end{table*}",
 ]
 (AQUI / "tabela_letra_g_operacao_latex.tex").write_text("\n".join(tex2) + "\n", encoding="utf-8")
