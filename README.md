@@ -23,7 +23,7 @@ Repositório da equipe (**UFCG / CEEI / DEE — Sistemas Elétricos 2026.2**) co
 | [`Letra F/`](./Letra%20F/) | **(f)** | ✅ **Concluído** | Comparativo Antes × Depois (`F1`..`F4` no ANAREDE de 25% a 125%), curvas $P$--$V$, `tabela_letra_f_latex.tex` e `tabela_letra_f_patamares_latex.tex`. |
 | [`Letra G/`](./Letra%20G/) | **(g)** | ✅ **Concluído** | Proposta de BESS (**100 MW / $\pm 75$ Mvar / 400 MWh** na Barra 9): 6 simulações no ANAREDE (`G1`–`G6` com `QLIM`), 2 figuras, 2 tabelas e `texto_letra_g_latex.tex`. |
 | [`Letra H/`](./Letra%20H/) | **(h)** | ✅ **Concluído** | Pesquisa sobre **FACTS** e equipamentos de subestação (`texto_letra_h_latex.tex`, `tabela_letra_h_latex.tex`, `referencias_letra_h_latex.bib` e 2 figuras esquemáticas). |
-| *Artigo LaTeX (Overleaf)* | Final | ⏳ **A Fazer** | Juntar os `*_latex.tex` de `(a)` a `(h)` já prontos com Introdução, Metodologia, Conclusões, Referências e Anexos. |
+| *Artigo LaTeX (Overleaf)* | Final | ✅ **Concluído** | Juntar os `*_latex.tex` de `(a)` a `(h)` já prontos com Introdução, Metodologia, Conclusões, Referências e Anexos. |
 
 *(Cada pasta `Letra A` até `Letra H` possui seu próprio `README.md` detalhando cada arquivo, o que já está pronto e o que falta fazer.)*
 
